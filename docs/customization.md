@@ -25,7 +25,7 @@ Read these once so you know what you are overriding. Change them through your ow
 
 | File | What it sets |
 |---|---|
-| [`core/AGENTS.md`](../core/AGENTS.md) | Core rules, workspace, memory, product notes, shell rules, testing rules |
+| [`core/AGENTS.md`](../core/AGENTS.md) | Core rules, reply defaults, workspace, memory, product notes, shell rules, testing rules |
 | [`core/guides/pipeline.md`](../core/guides/pipeline.md) | Work folder files, gates, conventions (base branch, branch names, commit format, 3-file task cap). Read only by commands that use `.work/` |
 | [`core/templates/`](../core/templates/) | The format of every file the agents write, especially `spec.md`, `plan.md`, and `pr.md` |
 | [`core/permissions/`](../core/permissions/) | `guards.json`: the shell commands every agent asks about or never runs ([Permissions](#permissions)) |
@@ -88,7 +88,7 @@ Use the lightest option that works. A rule in `AGENTS.md` keeps you on Core upda
 
 | Goal | Do this |
 |---|---|
-| Shorter or more detailed answers, words to avoid | Rule in `personal/AGENTS.md` |
+| Longer answers, em dashes allowed, words to avoid (Core defaults: short, plain, no em dashes) | Rule in `personal/AGENTS.md` |
 | Change how one agent works | Rules under `## When you are the <agent>` in `personal/AGENTS.md` ([ideas](../personal/TODO.md#rules-for-one-agent)) |
 | Commit by hand | Rule: "Never commit. Stage the files and tell me the commit message." |
 | Bigger or smaller tasks (Core cap: 3 files) | Rule: "A task changes at most N files." |

@@ -31,14 +31,9 @@ Pick up base updates later with `git fetch upstream`, `git merge upstream/main`,
 
 ## 2. Write your rules
 
-Create `personal/AGENTS.md`. Short bullets under a few headings, one idea per bullet, written as instructions. Start from this:
+Create `personal/AGENTS.md`. Short bullets under a few headings, one idea per bullet, written as instructions. Core already makes replies short, direct and plain, flags low confidence and avoids em dashes ("How to talk to the engineer" in `core/AGENTS.md`), so only write rules that change or add to that. Start from this:
 
 ```markdown
-## How to talk to me
-- Be concise and direct. Short answers unless I ask for detail.
-- If you are not confident, say so before answering.
-- Ask a clarifying question instead of guessing.
-
 ## Code preferences
 - Prefer clear names over comments. Comment only to explain why.
 - Prefer small methods with early returns over deep nesting.

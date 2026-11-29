@@ -4,6 +4,10 @@ Core has one version (`core/VERSION`). `update.ps1` reads this file to show what
 
 Format: one `## Core <version> (<date>)` heading per release, newest first, with one `- ` line per change. Bump the version in the same pull request.
 
+## Core 4.24.0 (2026-11-29)
+
+- New "How to talk to the engineer" section in Core `AGENTS.md`: lead with the answer, keep replies short and plain, say when not confident, never use em dashes. These were common Personal rules; they are now the defaults, and a Personal or Company rule still changes any of them.
+
 ## Core 4.23.1 (2026-11-29)
 
 License and README only. No command, agent or script changes.

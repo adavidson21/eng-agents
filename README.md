@@ -1,6 +1,39 @@
-# eng-agents
+# Tandem (eng-agents)
 
-opencode agents (Tandem) that take a piece of work to a ready-to-open pull request in small steps you approve. The work can be an Azure DevOps work item or something you just describe (no tracker needed). Built for slower models that need explicit, step-by-step procedures.
+[![checks](https://github.com/adavidson21/eng-agents/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/adavidson21/eng-agents/actions/workflows/checks.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
+**A set of AI coding agents that take a piece of work from a ticket to a ready-to-open pull request, in small steps a human approves.**
+
+## Why
+
+AI coding agents tend to skip steps, claim tests pass without running them, and drift in long sessions. Smaller and self-hosted models, which many companies require, make this worse. Tandem turns the engineering process into explicit, checkable procedures so even a modest model produces reviewable work:
+
+- **Gated phases.** Spec, plan and bug analysis are files with a `Status:` line. Nothing moves on until a person approves.
+- **Proof, not claims.** Each task follows TDD. The failing and passing test output is copied from saved runs, and a PASS that no saved log shows is refused.
+- **Narrow permissions.** Each agent can only do its job. A planner cannot edit code, and no agent can push, merge or deploy.
+- **Small context.** One task per fresh session, and every command re-reads its state from disk.
+- **Measured.** An eval harness runs commands with a real model against a sample repo and grades the results, so prompt changes cannot quietly make agents worse.
+
+## How it works
+
+```mermaid
+flowchart LR
+  item["Work item<br/>(Azure DevOps, GitHub issue<br/>or a description)"] --> start["/start"]
+  start --> spec["/spec<br/>spec, plan, tasks"]
+  spec --> gate{"You approve"}
+  gate --> task["/do-task n<br/>test first, code, verify"]
+  task -->|next task| task
+  task --> review["/review<br/>reviewer agent"]
+  review -->|findings become tasks| task
+  review --> pr["/pr<br/>you push and open the PR"]
+```
+
+Each step is an [opencode](https://opencode.ai) command run by a dedicated agent (planner, implementer, reviewer, investigator, writer and more). State lives in a plain-file `.work/` folder per item, so work survives restarts and can be paused and resumed. A local MCP server (`core/scripts/mcp`, Node standard library only) gives agents typed tools for git, builds, tests and bookkeeping, so they call tools instead of copying command lines.
+
+**Tech:** opencode agents and commands (Markdown prompts), PowerShell 7 and Windows PowerShell 5.1 scripts, a Node.js MCP server, Playwright UI checks, .NET eval fixtures, GitHub Actions CI on Linux and Windows.
+
+**Workshop:** Tandem runs on its own in a terminal. It also powers the Builds app in [Workshop](https://github.com/adavidson21/workshop), a separate desktop app by the same author that reads the `.work` folder and runs the same steps from buttons. You do not need Workshop to use Tandem.
 
 ## Daily use
 
@@ -60,4 +93,4 @@ Workshop's Builds reads `.work` with its own parser. The two repos meet only at 
 
 ## License
 
-[PolyForm Shield 1.0.0](https://polyformproject.org/licenses/shield/1.0.0), see `LICENSE`. Free to use, change and share, including at work; not for building a product that competes with it. Versions up to November 5, 2026 were MIT and stay MIT.
+[MIT](LICENSE).

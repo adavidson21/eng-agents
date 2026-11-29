@@ -4,6 +4,12 @@ Core has one version (`core/VERSION`). `update.ps1` reads this file to show what
 
 Format: one `## Core <version> (<date>)` heading per release, newest first, with one `- ` line per change. Bump the version in the same pull request.
 
+## Core 4.23.1 (2026-11-29)
+
+License and README only. No command, agent or script changes.
+- License is now MIT (it was PolyForm Shield 1.0.0 from November 5, 2026).
+- README opens with why Tandem exists, a pipeline diagram, the tech it uses and what Workshop is, plus CI and license badges.
+
 ## Core 4.23.0 (2026-11-24)
 
 The `.work` bookkeeping Workshop and `/stats` read is now written by code, and every file a command writes can be checked against its template. Needs Core 4.22.0's `tandem` MCP server; without it, commands work as before.

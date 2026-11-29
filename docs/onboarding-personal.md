@@ -41,7 +41,6 @@ Create `personal/AGENTS.md`. Short bullets under a few headings, one idea per bu
 
 ## Workflow
 - Commit after each passing task. I approve each commit.
-- A task changes at most 3 files.
 
 ## Writing (docs and PR text)
 - PR descriptions stay under 10 lines.

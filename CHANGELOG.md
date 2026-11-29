@@ -7,6 +7,7 @@ Format: one `## Core <version> (<date>)` heading per release, newest first, with
 ## Core 4.24.0 (2026-11-29)
 
 - New "How to talk to the engineer" section in Core `AGENTS.md`: lead with the answer, keep replies short and plain, say when not confident, never use em dashes. These were common Personal rules; they are now the defaults, and a Personal or Company rule still changes any of them.
+- Docs: the task size cap is 6 files (Workshop Settings, Factory, `taskFileCap`), not 3 as the customization guide said.
 
 ## Core 4.23.1 (2026-11-29)
 

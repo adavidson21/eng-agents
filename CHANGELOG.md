@@ -7,6 +7,7 @@ Format: one `## Core <version> (<date>)` heading per release, newest first, with
 ## Core 4.24.0 (2026-11-29)
 
 - New "How to talk to the engineer" section in Core `AGENTS.md`: lead with the answer, keep replies short and plain, say when not confident, never use em dashes. These were common Personal rules; they are now the defaults, and a Personal or Company rule still changes any of them.
+- Fewer prompts: `guards.json` no longer asks about local, recoverable commands (git merge, rebase, pull, non-hard reset, cherry-pick, revert, branch delete or rename, stash drop, tags, worktree removal; single-file deletes; package installs; killing processes; Docker removals). Pushes, publishing, secrets, network, shell wrappers, system-level changes and every deny rule (force, `reset --hard`, `clean`, recursive deletes, history rewrites) are unchanged. Set any back to `ask` in a Personal or Company `guards.json`.
 - Docs: the task size cap is 6 files (Workshop Settings, Factory, `taskFileCap`), not 3 as the customization guide said.
 
 ## Core 4.23.1 (2026-11-29)

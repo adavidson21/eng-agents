@@ -1,37 +1,35 @@
 # Personal onboarding
 
-Create your own fork of eng-agents and fill in `personal/`: how *you* like the agents to work. It lives in your fork only and never contains company names.
+Your personal layer says how *you* like the agents to work. It never contains company names, and it never goes in this repo, which is public.
 
-You need git, [opencode](https://opencode.ai), and PowerShell (built in on Windows; install PowerShell 7 as `pwsh` on Mac or Linux).
+**Where it lives:** `~/.config/eng-agents/personal/` (`%USERPROFILE%\.config\eng-agents\personal\` on Windows). `install.ps1` uses it whenever it has an `AGENTS.md`. With [Workshop](https://github.com/adavidson21/workshop), its installer creates that folder with a starter `AGENTS.md` (notes only, so it adds nothing until you write rules). In Workshop, Chat, **How to use it on your repos** walks through all of this.
 
-| File | | What it does |
+You need git, [opencode](https://opencode.ai), and PowerShell (built in on Windows; install PowerShell 7 as `pwsh` on Mac or Linux). Workshop's installer installs all three.
+
+| File (in your personal folder) | | What it does |
 |---|---|---|
-| `personal/AGENTS.md` | **Required** | Your rules, added to every session after Core |
-| `personal/commands/<name>.md` | Optional | Extra slash commands, or a replacement for a Core command |
-| `personal/agents/<name>.md` | Optional | Replace a Core agent (for example to pick a model) |
-| `personal/templates/<name>.md` | Optional | Replace a Core template |
-| `personal/permissions/guards.json` | Optional | Shell commands that ask or never run, for every agent |
-| `personal/opencode.json` | Optional | Other opencode settings merged over Core |
+| `AGENTS.md` | **Required** | Your rules, added to every session after Core |
+| `commands/<name>.md` | Optional | Extra slash commands, or a replacement for a Core command |
+| `agents/<name>.md` | Optional | Replace a Core agent (for example to pick a model) |
+| `templates/<name>.md` | Optional | Replace a Core template |
+| `permissions/guards.json` | Optional | Shell commands that ask or never run, for every agent |
+| `opencode.json` | Optional | Other opencode settings merged over Core |
 
-`personal/TODO.md` is never installed. Leave it so merges from the base stay clean. What else you can change: [customization guide](customization.md#personal).
+What else you can change: [customization guide](customization.md#personal).
 
-## 1. Create your fork
+## 1. Create the folder
 
-Fork eng-agents on GitHub (keep it private), clone it, and link it to the base:
+Skip this if Workshop's installer made it.
 
 ```bash
-git clone <your fork url> eng-agents
-cd eng-agents
-git remote add upstream <eng-agents url>
+mkdir -p ~/.config/eng-agents/personal
 ```
 
-If you own eng-agents, you cannot fork it into the same account. Create an empty private repo (for example `eng-agents-personal`) and push eng-agents into it.
-
-Pick up base updates later with `git fetch upstream`, `git merge upstream/main`, `git push`.
+Want it in git, to share across your computers? Make the folder a clone of a **private** repo of your own. Another option is a private fork of eng-agents with your rules in its `personal/` folder; install then picks it up when `~/.config/eng-agents/personal/AGENTS.md` does not exist, or pass `-Personal <folder>`. Never push personal rules to the public eng-agents.
 
 ## 2. Write your rules
 
-Create `personal/AGENTS.md`. Short bullets under a few headings, one idea per bullet, written as instructions. Start from this:
+Create `AGENTS.md` in your personal folder. Short bullets under a few headings, one idea per bullet, written as instructions. Start from this:
 
 ```markdown
 ## How to talk to me
@@ -59,7 +57,7 @@ Text inside `<!-- -->` is stripped on install, so use it for notes to yourself.
 
 ## 3. Optional: commands, overrides, permissions
 
-**Command.** `personal/commands/<name>.md`. The file name becomes the command. Use `agent: planner` for read-only commands so they cannot change code.
+**Command.** `commands/<name>.md` in your personal folder. The file name becomes the command. Use `agent: planner` for read-only commands so they cannot change code.
 
 ```markdown
 ---
@@ -73,13 +71,14 @@ Summarize this week's work. Do not change any files.
 2. Reply with one line per work item: id, short name, what got done, what is next.
 ```
 
-**Agent or template override.** Copy the Core file into `personal/agents/` or `personal/templates/` and edit the copy, for example to add a `model:` line to the implementer. An override replaces the whole file, so you stop getting Core updates for it. Prefer a rule in `personal/AGENTS.md` when one will do.
+**Agent or template override.** Copy the Core file into `agents/` or `templates/` in your personal folder and edit the copy, for example to add a `model:` line to the implementer. An override replaces the whole file, so you stop getting Core updates for it. Prefer a rule in `personal/AGENTS.md` when one will do.
 
 ```bash
-cp core/agents/implementer.md personal/agents/implementer.md
+mkdir -p ~/.config/eng-agents/personal/agents
+cp core/agents/implementer.md ~/.config/eng-agents/personal/agents/implementer.md
 ```
 
-**Permissions.** Shell commands are allowed unless Core's `guards.json` asks about or denies them. To change one, put only that key in `personal/permissions/guards.json`:
+**Permissions.** Shell commands are allowed unless Core's `guards.json` asks about or denies them. To change one, put only that key in `permissions/guards.json` in your personal folder:
 
 ```json
 {
@@ -91,6 +90,8 @@ cp core/agents/implementer.md personal/agents/implementer.md
 Install merges it into Core's guards and copies the result into every agent and `opencode.json`. How it works: [customization guide](customization.md#permissions).
 
 ## 4. Install and check
+
+From your eng-agents clone (with Workshop, running its installer again does the same):
 
 ```bash
 pwsh ./install.ps1 -DryRun
@@ -105,12 +106,8 @@ pwsh ./install.ps1
 
 On Windows, run `.\install.ps1` instead. Never run it with `sudo` (it refuses to run as root).
 
-## 5. Commit to your fork
+## 5. Keep it backed up
 
-```bash
-git add personal
-git commit -m "Update personal layer"
-git push
-```
+If your personal folder is a clone of a private repo, commit and push it. Never send personal rules to eng-agents.
 
-Never send `personal/` to eng-agents. Next: [Company onboarding](onboarding-company.md).
+Next: [Company onboarding](onboarding-company.md).

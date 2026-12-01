@@ -6,7 +6,8 @@
 .DESCRIPTION
     Layers (later wins):
       1. Core     <repo>\core                                   always
-      2. Personal <repo>\personal  (or -Personal <path>)        if it exists
+      2. Personal -Personal <path>, else ~/.config/eng-agents/personal
+                  when it has AGENTS.md, else <repo>\personal    if it exists
       3. Company  %USERPROFILE%\.config\eng-agents\overlay      if it exists
                   (on Mac/Linux: ~/.config/eng-agents/overlay)
 
@@ -80,7 +81,13 @@ if ($Component -eq "dashboard") {
 
 # Windows PowerShell 5.1 can leave $PSScriptRoot empty in param() defaults, so resolve paths here.
 $ScriptDir = if ($PSScriptRoot) { $PSScriptRoot } else { Split-Path -Parent $MyInvocation.MyCommand.Definition }
-if (-not $Personal) { $Personal = Join-Path $ScriptDir "personal" }
+# Personal layer: -Personal, else your private folder ~/.config/eng-agents/personal when it has something in it
+# (Workshop's installer creates it; this repo is public, so preferences belong there), else this repo's personal/
+# (for a private fork).
+if (-not $Personal) {
+    $privatePersonal = Join-Path $(if ($env:USERPROFILE) { $env:USERPROFILE } else { $HOME }) ".config/eng-agents/personal"
+    $Personal = if (Test-Path (Join-Path $privatePersonal "AGENTS.md")) { $privatePersonal } else { Join-Path $ScriptDir "personal" }
+}
 
 # Windows PowerShell 5.1 wraps some arrays as {"value":[...],"Count":n} in JSON without this.
 if ($PSVersionTable.PSVersion.Major -lt 6) { Remove-TypeData System.Array -ErrorAction SilentlyContinue }
@@ -400,6 +407,8 @@ foreach ($layer in $layers) {
     # Strip HTML comments: they are notes for you, not instructions for the model.
     $body = [regex]::Replace($body, "<!--[\s\S]*?-->", "")
     if (($layer.Name -ne "Core") -and ($body -match "TODO\(you\)")) { Write-Warning "$($layer.Name) AGENTS.md still contains TODO(you) items: $p" }
+    # A layer file with only notes (Workshop's starter) adds no section.
+    if (($layer.Name -ne "Core") -and -not $body.Trim()) { continue }
     $sections += "# eng-agents: $($layer.Name) layer`n`n$($body.Trim())`n"
 }
 $block = "$begin`n`n$($sections -join "`n")`n$end"

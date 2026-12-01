@@ -4,6 +4,13 @@ Core has one version (`core/VERSION`). `update.ps1` reads this file to show what
 
 Format: one `## Core <version> (<date>)` heading per release, newest first, with one `- ` line per change. Bump the version in the same pull request.
 
+## Core 4.24.0 (2026-12-01)
+
+Your personal layer lives in a private folder by default, so it never ends up in this public repo.
+- `install.ps1` uses `~/.config/eng-agents/personal` when it has an `AGENTS.md` (Workshop's installer creates it), else this repo's `personal/`. `-Personal` still wins, and `update.ps1` still reuses the layers from last time.
+- A Personal or Company `AGENTS.md` with only `<!-- -->` notes adds no section.
+- Personal onboarding starts from the private folder; a private fork is the alternative. The README points Workshop users to Workshop's guide.
+
 ## Core 4.23.1 (2026-11-29)
 
 License and README only. No command, agent or script changes.

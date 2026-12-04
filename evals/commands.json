@@ -4,9 +4,9 @@
     {
       "command": "approve",
       "agent": "planner",
-      "tokens": 6140,
+      "tokens": 6303,
       "readTokens": 587,
-      "hash": "70501766a486",
+      "hash": "78d6ff8326b1",
       "files": [
         "core/AGENTS.md",
         "core/agents/planner.md",
@@ -20,9 +20,9 @@
     {
       "command": "backlog",
       "agent": "product-manager",
-      "tokens": 5304,
+      "tokens": 5467,
       "readTokens": 0,
-      "hash": "fb89b6e85d82",
+      "hash": "0db63efe4844",
       "files": [
         "core/AGENTS.md",
         "core/agents/product-manager.md",
@@ -33,9 +33,9 @@
     {
       "command": "bug",
       "agent": "investigator",
-      "tokens": 4351,
+      "tokens": 4514,
       "readTokens": 594,
-      "hash": "54718892faad",
+      "hash": "acbe1870312c",
       "files": [
         "core/AGENTS.md",
         "core/agents/investigator.md",
@@ -48,9 +48,9 @@
     {
       "command": "check-docs",
       "agent": "reviewer",
-      "tokens": 4099,
+      "tokens": 4262,
       "readTokens": 0,
-      "hash": "f4d93af60602",
+      "hash": "b79750b06daa",
       "files": [
         "core/AGENTS.md",
         "core/agents/reviewer.md",
@@ -61,9 +61,9 @@
     {
       "command": "cloudflare",
       "agent": "investigator",
-      "tokens": 5182,
+      "tokens": 5345,
       "readTokens": 3945,
-      "hash": "ae994aadaf1c",
+      "hash": "27560a903ccf",
       "files": [
         "core/AGENTS.md",
         "core/agents/investigator.md",
@@ -75,9 +75,9 @@
     {
       "command": "cover",
       "agent": "investigator",
-      "tokens": 4152,
+      "tokens": 4315,
       "readTokens": 1353,
-      "hash": "027d25dd825a",
+      "hash": "6034f613b605",
       "files": [
         "core/AGENTS.md",
         "core/agents/investigator.md",
@@ -90,9 +90,9 @@
     {
       "command": "dashboard",
       "agent": "planner",
-      "tokens": 3880,
+      "tokens": 4043,
       "readTokens": 0,
-      "hash": "74af87fd9f52",
+      "hash": "0be3e615534e",
       "files": [
         "core/AGENTS.md",
         "core/agents/planner.md",
@@ -103,9 +103,9 @@
     {
       "command": "do-task",
       "agent": "implementer",
-      "tokens": 6297,
+      "tokens": 6460,
       "readTokens": 3945,
-      "hash": "029f1c43b33f",
+      "hash": "eed1a37f79de",
       "files": [
         "core/AGENTS.md",
         "core/agents/implementer.md",
@@ -119,9 +119,9 @@
     {
       "command": "docs",
       "agent": "writer",
-      "tokens": 3826,
+      "tokens": 3989,
       "readTokens": 0,
-      "hash": "cb967ae7dd73",
+      "hash": "01cabdf6758e",
       "files": [
         "core/AGENTS.md",
         "core/agents/writer.md",
@@ -131,9 +131,9 @@
     {
       "command": "handoff",
       "agent": "writer",
-      "tokens": 3922,
+      "tokens": 4077,
       "readTokens": 547,
-      "hash": "7243a4e9c438",
+      "hash": "2b3669d7c691",
       "files": [
         "core/AGENTS.md",
         "core/agents/writer.md",
@@ -146,9 +146,9 @@
     {
       "command": "hub",
       "agent": "hub",
-      "tokens": 5395,
+      "tokens": 5558,
       "readTokens": 196,
-      "hash": "f8d6cfba7538",
+      "hash": "8fb87e5d717d",
       "files": [
         "core/AGENTS.md",
         "core/agents/hub.md",
@@ -159,9 +159,9 @@
     {
       "command": "memory",
       "agent": "writer",
-      "tokens": 4680,
+      "tokens": 4843,
       "readTokens": 587,
-      "hash": "11656e50fae2",
+      "hash": "81b176751451",
       "files": [
         "core/AGENTS.md",
         "core/agents/writer.md",
@@ -173,9 +173,9 @@
     {
       "command": "onboard-product",
       "agent": "investigator",
-      "tokens": 4403,
+      "tokens": 4566,
       "readTokens": 0,
-      "hash": "e2679ccc4594",
+      "hash": "739446a78593",
       "files": [
         "core/AGENTS.md",
         "core/agents/investigator.md",
@@ -188,9 +188,9 @@
     {
       "command": "onboard-repo",
       "agent": "investigator",
-      "tokens": 5338,
+      "tokens": 5501,
       "readTokens": 1353,
-      "hash": "7dcf83afdb8f",
+      "hash": "39a169a46ea2",
       "files": [
         "core/AGENTS.md",
         "core/agents/investigator.md",
@@ -203,9 +203,9 @@
     {
       "command": "one-on-one",
       "agent": "people-prep",
-      "tokens": 3978,
+      "tokens": 4141,
       "readTokens": 90,
-      "hash": "1a77c49aba4e",
+      "hash": "0c844fcc999a",
       "files": [
         "core/AGENTS.md",
         "core/agents/people-prep.md",
@@ -216,9 +216,9 @@
     {
       "command": "pause",
       "agent": "planner",
-      "tokens": 4180,
+      "tokens": 4343,
       "readTokens": 219,
-      "hash": "fee739fc917a",
+      "hash": "61f31af94d5f",
       "files": [
         "core/AGENTS.md",
         "core/agents/planner.md",
@@ -229,9 +229,9 @@
     {
       "command": "pr-fix",
       "agent": "implementer",
-      "tokens": 5167,
+      "tokens": 5330,
       "readTokens": 3945,
-      "hash": "03efc81066ba",
+      "hash": "3350dd91f9b2",
       "files": [
         "core/AGENTS.md",
         "core/agents/implementer.md",
@@ -242,9 +242,9 @@
     {
       "command": "pr-review",
       "agent": "pr-reviewer",
-      "tokens": 5940,
+      "tokens": 6103,
       "readTokens": 340,
-      "hash": "ebd86fc79c78",
+      "hash": "bacbdaffbc2d",
       "files": [
         "core/AGENTS.md",
         "core/agents/pr-reviewer.md",
@@ -257,9 +257,9 @@
     {
       "command": "pr",
       "agent": "writer",
-      "tokens": 4329,
+      "tokens": 4492,
       "readTokens": 4191,
-      "hash": "66e56b562bb1",
+      "hash": "1cad7b04f8f5",
       "files": [
         "core/AGENTS.md",
         "core/agents/writer.md",
@@ -272,9 +272,9 @@
     {
       "command": "product-notes",
       "agent": "writer",
-      "tokens": 5169,
+      "tokens": 5332,
       "readTokens": 587,
-      "hash": "7b57ba0eddd6",
+      "hash": "bf6abe3c0e99",
       "files": [
         "core/AGENTS.md",
         "core/agents/writer.md",
@@ -288,9 +288,9 @@
     {
       "command": "publish",
       "agent": "writer",
-      "tokens": 4507,
+      "tokens": 4670,
       "readTokens": 0,
-      "hash": "b64eee2979b8",
+      "hash": "9f3719e2d64b",
       "files": [
         "core/AGENTS.md",
         "core/agents/writer.md",
@@ -300,9 +300,9 @@
     {
       "command": "quick",
       "agent": "planner",
-      "tokens": 4663,
+      "tokens": 4826,
       "readTokens": 547,
-      "hash": "a9074ca126c9",
+      "hash": "12d7e70e00b6",
       "files": [
         "core/AGENTS.md",
         "core/agents/planner.md",
@@ -315,9 +315,9 @@
     {
       "command": "refine",
       "agent": "product-manager",
-      "tokens": 5468,
+      "tokens": 5631,
       "readTokens": 610,
-      "hash": "e9fced8d7199",
+      "hash": "159c36fe8d17",
       "files": [
         "core/AGENTS.md",
         "core/agents/product-manager.md",
@@ -330,9 +330,9 @@
     {
       "command": "resume",
       "agent": "planner",
-      "tokens": 4400,
+      "tokens": 4563,
       "readTokens": 0,
-      "hash": "6ab12609d75d",
+      "hash": "7647c8392a1e",
       "files": [
         "core/AGENTS.md",
         "core/agents/planner.md",
@@ -343,9 +343,9 @@
     {
       "command": "retro",
       "agent": "writer",
-      "tokens": 4595,
+      "tokens": 4758,
       "readTokens": 258,
-      "hash": "720fe736fefb",
+      "hash": "61a2f654001f",
       "files": [
         "core/AGENTS.md",
         "core/agents/writer.md",
@@ -357,9 +357,9 @@
     {
       "command": "review",
       "agent": "reviewer",
-      "tokens": 6634,
+      "tokens": 6797,
       "readTokens": 4423,
-      "hash": "03749d087562",
+      "hash": "8dbc9bae4c8a",
       "files": [
         "core/AGENTS.md",
         "core/agents/reviewer.md",
@@ -375,9 +375,9 @@
     {
       "command": "revise",
       "agent": "writer",
-      "tokens": 4822,
+      "tokens": 4985,
       "readTokens": 4241,
-      "hash": "fc94d03d09c2",
+      "hash": "09710ea9d375",
       "files": [
         "core/AGENTS.md",
         "core/agents/writer.md",
@@ -390,9 +390,9 @@
     {
       "command": "scope",
       "agent": "product-manager",
-      "tokens": 6127,
+      "tokens": 6290,
       "readTokens": 875,
-      "hash": "790d76a19d69",
+      "hash": "a720497aea3f",
       "files": [
         "core/AGENTS.md",
         "core/agents/product-manager.md",
@@ -406,9 +406,9 @@
     {
       "command": "shape",
       "agent": "product-manager",
-      "tokens": 5928,
+      "tokens": 6091,
       "readTokens": 733,
-      "hash": "dda3b1852341",
+      "hash": "b2642b92f7e5",
       "files": [
         "core/AGENTS.md",
         "core/agents/product-manager.md",
@@ -422,9 +422,9 @@
     {
       "command": "shutdown",
       "agent": "planner",
-      "tokens": 4412,
+      "tokens": 4575,
       "readTokens": 240,
-      "hash": "e62f15bfe834",
+      "hash": "b1a24587e346",
       "files": [
         "core/AGENTS.md",
         "core/agents/planner.md",
@@ -435,9 +435,9 @@
     {
       "command": "slice",
       "agent": "product-manager",
-      "tokens": 5713,
+      "tokens": 5876,
       "readTokens": 637,
-      "hash": "05e404f9a291",
+      "hash": "df08bb8b19d6",
       "files": [
         "core/AGENTS.md",
         "core/agents/product-manager.md",
@@ -450,9 +450,9 @@
     {
       "command": "spec",
       "agent": "planner",
-      "tokens": 5616,
+      "tokens": 5779,
       "readTokens": 765,
-      "hash": "3f881ff99ab8",
+      "hash": "36b3e85039a8",
       "files": [
         "core/AGENTS.md",
         "core/agents/planner.md",
@@ -466,9 +466,9 @@
     {
       "command": "spike",
       "agent": "investigator",
-      "tokens": 5643,
+      "tokens": 5806,
       "readTokens": 1861,
-      "hash": "f3db3a1e0538",
+      "hash": "75a225543ff4",
       "files": [
         "core/AGENTS.md",
         "core/agents/investigator.md",
@@ -483,9 +483,9 @@
     {
       "command": "standup",
       "agent": "planner",
-      "tokens": 4116,
+      "tokens": 4279,
       "readTokens": 0,
-      "hash": "abc724d60b4a",
+      "hash": "c7affdf15775",
       "files": [
         "core/AGENTS.md",
         "core/agents/planner.md",
@@ -495,9 +495,9 @@
     {
       "command": "start",
       "agent": "planner",
-      "tokens": 7744,
+      "tokens": 7907,
       "readTokens": 4931,
-      "hash": "903b8ff1ff05",
+      "hash": "2670210b1594",
       "files": [
         "core/AGENTS.md",
         "core/agents/planner.md",
@@ -516,9 +516,9 @@
     {
       "command": "stats",
       "agent": "planner",
-      "tokens": 3964,
+      "tokens": 4127,
       "readTokens": 0,
-      "hash": "bba7d042dd92",
+      "hash": "9cdbbb010e3e",
       "files": [
         "core/AGENTS.md",
         "core/agents/planner.md",
@@ -529,9 +529,9 @@
     {
       "command": "status",
       "agent": "planner",
-      "tokens": 4231,
+      "tokens": 4394,
       "readTokens": 0,
-      "hash": "ccf5541784a1",
+      "hash": "f7664db8c90b",
       "files": [
         "core/AGENTS.md",
         "core/agents/planner.md",
@@ -541,9 +541,9 @@
     {
       "command": "teach",
       "agent": "writer",
-      "tokens": 3981,
+      "tokens": 4144,
       "readTokens": 587,
-      "hash": "9c521c2f4b65",
+      "hash": "c09df20835f8",
       "files": [
         "core/AGENTS.md",
         "core/agents/writer.md",
@@ -556,9 +556,9 @@
     {
       "command": "triage",
       "agent": "investigator",
-      "tokens": 4662,
+      "tokens": 4818,
       "readTokens": 672,
-      "hash": "d3890d457d9d",
+      "hash": "46a1f12a25fe",
       "files": [
         "core/AGENTS.md",
         "core/agents/investigator.md",
@@ -571,9 +571,9 @@
     {
       "command": "tsd",
       "agent": "writer",
-      "tokens": 5583,
+      "tokens": 5746,
       "readTokens": 4858,
-      "hash": "3a8acf44c634",
+      "hash": "84cf77d5e257",
       "files": [
         "core/AGENTS.md",
         "core/agents/writer.md",

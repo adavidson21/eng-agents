@@ -1,6 +1,6 @@
 # personal/
 
-Your **Personal layer**: how *you* like to work. Empty in the base repo. Fill it in your own fork only, never with company names. Setup: [Personal onboarding](../docs/onboarding-personal.md).
+Your **Personal layer**: how *you* like to work. Empty in the base repo, which is public: keep your rules in `~/.config/eng-agents/personal/` (or a private fork), never with company names. Setup: [Personal onboarding](../docs/onboarding-personal.md).
 
 This file is never installed. Leave it so merges from the base stay clean.
 

@@ -38,7 +38,7 @@ Read these once so you know what you are overriding. Change them through your ow
 | Order | Layer | Source | Who edits it |
 |---|---|---|---|
 | 1 | Core | `core/` in eng-agents | Maintainers, through pull requests |
-| 2 | Personal | `personal/` in your fork | You |
+| 2 | Personal | `~/.config/eng-agents/personal/` (or `personal/` in a private fork) | You |
 | 3 | Company | `%USERPROFILE%\.config\eng-agents\overlay\` (work PC only) | You, on the work PC |
 
 | File | How layers combine |

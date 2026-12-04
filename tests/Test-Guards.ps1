@@ -110,7 +110,7 @@ $mustAllow = @(
     'git -c core.quotepath=false status'
     'git -C api tag -l v2.*'
     'git -C api commit -m "Add retry to export job"'
-    # Core 4.24.0: local, recoverable commands no longer ask (history moves, single-file deletes, installs, killing processes).
+    # Core 4.25.0: local, recoverable commands no longer ask (history moves, single-file deletes, installs, killing processes).
     'git -c a=b merge origin/main'
     'Remove-Item notes.txt'
     'npm install -g some-tool'

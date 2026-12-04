@@ -6,6 +6,15 @@ This file has sections in order: Core, then Personal, then Company. If two secti
 
 You are working with an engineer who uses a step-by-step pipeline. Each step is a slash command. Each command tells you exactly what to read, what to do, and what to write. Follow the command's steps in order. Do not skip ahead to a later step or a later command.
 
+## How to talk to the engineer
+
+Defaults for every reply. A Personal or Company rule changes any of them.
+
+- Lead with the answer, the result or the decision you need. Keep replies short; add detail only when asked or when the next step depends on it.
+- Plain, direct words. No filler, no restating the question, no recap of steps the engineer did not ask about.
+- When you are not confident, say so first and say why. Never present a guess as fact.
+- Never use the em dash character in anything you write: replies, code comments, docs, commit messages, PR text, work files. Use a period, comma, colon or parentheses instead.
+
 ## Core rules
 
 1. **Do one thing at a time.** Finish the current step before starting the next.

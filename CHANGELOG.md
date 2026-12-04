@@ -4,12 +4,31 @@ Core has one version (`core/VERSION`). `update.ps1` reads this file to show what
 
 Format: one `## Core <version> (<date>)` heading per release, newest first, with one `- ` line per change. Bump the version in the same pull request.
 
-## Core 4.24.0 (2026-11-27)
+## Core 4.26.0 (2026-12-04)
 
 Text written as the engineer now has a default reader, so requester messages and briefs stop coming out too technical.
 - `AGENTS.md`, Writing as the engineer: an Audience list (PRs, review comments and handoffs for engineers; requester messages, triage questions, work item comments and briefs for Business teams; status updates and escalations for Leadership), the matching `## For <audience>` section of Workshop's `voice.md`, and plain-language rules for Business teams and Leadership when voice.md has none. A Personal or Company `## Audiences` list overrides it.
 - `/triage` and `/handoff` point at Writing as the engineer, so they read `voice.md` too.
 - `personal/TODO.md`: where your voice and audiences go.
+
+## Core 4.25.0 (2026-12-04)
+
+- New "How to talk to the engineer" section in Core `AGENTS.md`: lead with the answer, keep replies short and plain, say when not confident, never use em dashes. These were common Personal rules; they are now the defaults, and a Personal or Company rule still changes any of them.
+- Fewer prompts: `guards.json` no longer asks about local, recoverable commands (git merge, rebase, pull, non-hard reset, cherry-pick, revert, branch delete or rename, stash drop, tags, worktree removal; single-file deletes; package installs; killing processes; Docker removals). Pushes, publishing, secrets, network, shell wrappers, system-level changes and every deny rule (force, `reset --hard`, `clean`, recursive deletes, history rewrites) are unchanged. Set any back to `ask` in a Personal or Company `guards.json`.
+- Docs: the task size cap is 6 files (Workshop Settings, Factory, `taskFileCap`), not 3 as the customization guide said.
+
+## Core 4.24.0 (2026-12-01)
+
+Your personal layer lives in a private folder by default, so it never ends up in this public repo.
+- `install.ps1` uses `~/.config/eng-agents/personal` when it has an `AGENTS.md` (Workshop's installer creates it), else this repo's `personal/`. `-Personal` still wins, and `update.ps1` still reuses the layers from last time.
+- A Personal or Company `AGENTS.md` with only `<!-- -->` notes adds no section.
+- Personal onboarding starts from the private folder; a private fork is the alternative. The README points Workshop users to Workshop's guide.
+
+## Core 4.23.1 (2026-11-29)
+
+License and README only. No command, agent or script changes.
+- License is now MIT (it was PolyForm Shield 1.0.0 from November 5, 2026).
+- README opens with why Tandem exists, a pipeline diagram, the tech it uses and what Workshop is, plus CI and license badges.
 
 ## Core 4.23.0 (2026-11-24)
 

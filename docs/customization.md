@@ -25,8 +25,8 @@ Read these once so you know what you are overriding. Change them through your ow
 
 | File | What it sets |
 |---|---|
-| [`core/AGENTS.md`](../core/AGENTS.md) | Core rules, workspace, memory, product notes, shell rules, testing rules |
-| [`core/guides/pipeline.md`](../core/guides/pipeline.md) | Work folder files, gates, conventions (base branch, branch names, commit format, 3-file task cap). Read only by commands that use `.work/` |
+| [`core/AGENTS.md`](../core/AGENTS.md) | Core rules, reply defaults, workspace, memory, product notes, shell rules, testing rules |
+| [`core/guides/pipeline.md`](../core/guides/pipeline.md) | Work folder files, gates, conventions (base branch, branch names, commit format, task file cap). Read only by commands that use `.work/` |
 | [`core/templates/`](../core/templates/) | The format of every file the agents write, especially `spec.md`, `plan.md`, and `pr.md` |
 | [`core/permissions/`](../core/permissions/) | `guards.json`: the shell commands every agent asks about or never runs ([Permissions](#permissions)) |
 | [`core/opencode.json`](../core/opencode.json) | Global permissions, the global memory file in `instructions` |
@@ -38,7 +38,7 @@ Read these once so you know what you are overriding. Change them through your ow
 | Order | Layer | Source | Who edits it |
 |---|---|---|---|
 | 1 | Core | `core/` in eng-agents | Maintainers, through pull requests |
-| 2 | Personal | `personal/` in your fork | You |
+| 2 | Personal | `~/.config/eng-agents/personal/` (or `personal/` in a private fork) | You |
 | 3 | Company | `%USERPROFILE%\.config\eng-agents\overlay\` (work PC only) | You, on the work PC |
 
 | File | How layers combine |
@@ -88,10 +88,10 @@ Use the lightest option that works. A rule in `AGENTS.md` keeps you on Core upda
 
 | Goal | Do this |
 |---|---|
-| Shorter or more detailed answers, words to avoid | Rule in `personal/AGENTS.md` |
+| Longer answers, em dashes allowed, words to avoid (Core defaults: short, plain, no em dashes) | Rule in `personal/AGENTS.md` |
 | Change how one agent works | Rules under `## When you are the <agent>` in `personal/AGENTS.md` ([ideas](../personal/TODO.md#rules-for-one-agent)) |
 | Commit by hand | Rule: "Never commit. Stage the files and tell me the commit message." |
-| Bigger or smaller tasks (Core cap: 3 files) | Rule: "A task changes at most N files." |
+| Bigger or smaller tasks (default: 6 files, test files not counted) | Workshop Settings, Factory, `taskFileCap` (writes `.work/factory.json`) |
 | Stop being asked about a shell command | Set it to `allow` in `personal/permissions/guards.json` ([Permissions](#permissions)) |
 | Different model for one agent | Copy `core/agents/<agent>.md` to `personal/agents/` and add `model:` |
 | A new command | New file in `personal/commands/` |
@@ -146,7 +146,8 @@ The goal: an agent only stops for something you would actually care about. Shell
 
 | | What |
 |---|---|
-| **Ask** | `git push`, `npm publish`, `dotnet nuget push`, `docker push`. Deleting a file. Git that rewrites or moves history or branches (`merge`, `rebase`, `pull`, `reset`, `cherry-pick`, `revert`, deleting or renaming branches, `stash drop`/`clear`, creating tags, changing `git config` or remotes). Secrets (`.env` files, env var listings, `~/.ssh`, `~/.azure`, `~/.aws`, `.npmrc`, `.git-credentials`, `dotnet user-secrets`, `cmdkey`). Network and remote machines (web requests, `ssh`, PowerShell remoting, `az`). `Invoke-Expression` and encoded commands, and shell wrappers that hide a command (`pwsh -c`/`-Command`, `powershell -c`/`-Command`, `cmd /c`, `bash -c`, `sh -c`, `Start-Process`). Machine-wide changes (global npm and dotnet tools, `winget`/`choco`/`brew`, `Install-Module`, `sudo`/RunAs, execution policy, registry, persistent env vars, services, killing processes, scheduled tasks, firewall, Defender, ACLs). `sqlcmd`, Docker removals. |
+| **Ask** | `git push`, `npm publish`, `dotnet nuget push`, `docker push`. Changing `git config`, credentials or remotes. Secrets (`.env` files, env var listings, `~/.ssh`, `~/.azure`, `~/.aws`, `.npmrc`, `.git-credentials`, `dotnet user-secrets`, `cmdkey`, `docker login`). Network and remote machines (web requests, `ssh`, PowerShell remoting, `az`). `Invoke-Expression` and encoded commands, and shell wrappers that hide a command (`pwsh -c`/`-Command`, `powershell -c`/`-Command`, `cmd /c`, `bash -c`, `sh -c`, `Start-Process`). System-level changes (`sudo`/RunAs, `msiexec`, execution policy, registry, persistent env vars, services, scheduled tasks, firewall, Defender, ACLs, dev certs). `sqlcmd`. |
+| **Allowed since Core 4.24.0** | Local, recoverable work that used to ask: `merge`, `rebase`, `pull`, `reset` (not `--hard`), `cherry-pick`, `revert`, deleting or renaming branches, `stash drop`/`clear`, creating tags, worktree removal. Deleting single files (recursive deletes are still denied). Package installs (global npm and dotnet tools, `winget`/`choco`/`scoop`/`brew`, `pip install`, `Install-Module`). Killing processes. Docker container and image removal. A Personal or Company `guards.json` can set any of these back to `ask`. |
 | **Every git rule** | Also covers `git -c key=value ...` (for example `git -c a=b push`), not only `git` and `git -C <repo>`. |
 | **Deny** | Anything with `--force`, plus force pushes (`push -f`, `+branch`) and `branch -f`/`tag -f`. `reset --hard`, `clean`, `restore`, `checkout --`/`.`/`-f`, `switch -f`/`--discard-changes`, history rewrites (`filter-branch`, `reflog expire`). Recursive deletes. `dotnet ef database`, `dotnet ef migrations remove`. Unpublishing or deleting packages (`npm unpublish`, `npm deprecate`, `dotnet nuget delete`). Disk formatting, shutdown, restart. Anything naming `ADO_PAT`. |
 

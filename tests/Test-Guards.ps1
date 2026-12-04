@@ -70,11 +70,9 @@ $mustCatch = @(
     @{ Cmd = 'git clean -fdx'; Want = 'deny' }
     @{ Cmd = 'git -c a=b clean -fdx'; Want = 'deny' }
     @{ Cmd = 'git -c a=b restore .'; Want = 'deny' }
-    @{ Cmd = 'git -c a=b merge origin/main'; Want = 'ask' }
     @{ Cmd = 'git -c a=b config user.email x'; Want = 'ask' }
     @{ Cmd = 'rm -rf node_modules'; Want = 'deny' }
     @{ Cmd = 'Remove-Item -Recurse -Force dist'; Want = 'deny' }
-    @{ Cmd = 'Remove-Item notes.txt'; Want = 'ask' }
     @{ Cmd = 'curl https://example.com'; Want = 'ask' }
     @{ Cmd = 'Invoke-WebRequest https://example.com -OutFile x'; Want = 'ask' }
     @{ Cmd = 'pwsh -c Remove-Item x'; Want = 'ask' }
@@ -94,7 +92,6 @@ $mustCatch = @(
     @{ Cmd = 'Get-Content api/.env'; Want = 'ask' }
     @{ Cmd = 'Get-Content .env.local'; Want = 'ask' }
     @{ Cmd = 'gc ~/.git-credentials'; Want = 'ask' }
-    @{ Cmd = 'npm install -g some-tool'; Want = 'ask' }
     @{ Cmd = 'security find-generic-password -s workshop -a cloudflare -w'; Want = 'ask' }
     @{ Cmd = '/usr/bin/security find-generic-password -s workshop -w'; Want = 'ask' }
     @{ Cmd = 'secret-tool lookup service workshop account cloudflare'; Want = 'ask' }
@@ -113,6 +110,12 @@ $mustAllow = @(
     'git -c core.quotepath=false status'
     'git -C api tag -l v2.*'
     'git -C api commit -m "Add retry to export job"'
+    # Core 4.25.0: local, recoverable commands no longer ask (history moves, single-file deletes, installs, killing processes).
+    'git -c a=b merge origin/main'
+    'Remove-Item notes.txt'
+    'npm install -g some-tool'
+    'brew install jq'
+    'Stop-Process -Id 1234'
     'dotnet test api/tests/App.Tests/App.Tests.csproj --filter "FullyQualifiedName~ExportHandlerTests"'
     'npx ng test --watch=false'
     'pwsh -NoProfile -ExecutionPolicy Bypass -File "C:/Users/me/.config/opencode/eng-agents/scripts/ado/Get-WorkItem.ps1" -Id 123 -WorkRoot ".work"'

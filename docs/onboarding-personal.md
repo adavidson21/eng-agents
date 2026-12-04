@@ -29,14 +29,9 @@ Want it in git, to share across your computers? Make the folder a clone of a **p
 
 ## 2. Write your rules
 
-Create `AGENTS.md` in your personal folder. Short bullets under a few headings, one idea per bullet, written as instructions. Start from this:
+Create `AGENTS.md` in your personal folder. Short bullets under a few headings, one idea per bullet, written as instructions. Core already makes replies short, direct and plain, flags low confidence and avoids em dashes ("How to talk to the engineer" in `core/AGENTS.md`), so only write rules that change or add to that. Start from this:
 
 ```markdown
-## How to talk to me
-- Be concise and direct. Short answers unless I ask for detail.
-- If you are not confident, say so before answering.
-- Ask a clarifying question instead of guessing.
-
 ## Code preferences
 - Prefer clear names over comments. Comment only to explain why.
 - Prefer small methods with early returns over deep nesting.
@@ -44,7 +39,6 @@ Create `AGENTS.md` in your personal folder. Short bullets under a few headings, 
 
 ## Workflow
 - Commit after each passing task. I approve each commit.
-- A task changes at most 3 files.
 
 ## Writing (docs and PR text)
 - PR descriptions stay under 10 lines.

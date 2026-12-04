@@ -4,6 +4,8 @@ Your **Personal layer**: how *you* like to work. Empty in the base repo, which i
 
 This file is never installed. Leave it so merges from the base stay clean.
 
+Core already sets reply defaults (lead with the answer, short and plain, say when not confident, no em dashes; see "How to talk to the engineer" in `core/AGENTS.md`). Add a rule here only to change them, for example "Give full detail by default." or "Em dashes are fine.".
+
 Start with 3 to 5 rules. Add more only when you see the same mistake twice.
 
 ## Rules for one agent

@@ -203,9 +203,9 @@
     {
       "command": "one-on-one",
       "agent": "people-prep",
-      "tokens": 4141,
+      "tokens": 4563,
       "readTokens": 90,
-      "hash": "0c844fcc999a",
+      "hash": "84d079e79368",
       "files": [
         "core/AGENTS.md",
         "core/agents/people-prep.md",
@@ -483,9 +483,9 @@
     {
       "command": "standup",
       "agent": "planner",
-      "tokens": 4279,
+      "tokens": 4411,
       "readTokens": 0,
-      "hash": "c7affdf15775",
+      "hash": "eaa51a96b047",
       "files": [
         "core/AGENTS.md",
         "core/agents/planner.md",

@@ -30,7 +30,7 @@ The main flows are in the [README](../README.md#daily-use). Everything else:
 | An error log: probable root cause, why, and a fix | Paste it on Fix a bug in Builds (**Error log**), or put it in `.work/spike-log-<name>/log.md` and run `/spike spike-log-<name> --log`. It checks the configuration before the code and prefers a fix that changes no code. Changes nothing. |
 | First pass on a teammate's PR | `/pr-review <PR link>` (or **PR reviews** in Builds). Drafts comments in `.work/pr-<id>/review.md`; you post the ones you agree with. Never checks out the PR or posts anything. |
 | Ask or capture from Workshop | Type in the hub in Workshop's Builds (Chat tab). It runs `/hub <request>`: captures become proposals you accept, questions are answered from your repo map, repo guides and code, with sources. It writes nothing but its own two files and never changes ADO or git. |
-| Prep a 1:1 | **Draft talking points** in Workshop's 1:1s app runs `/one-on-one <packet>`. It drafts wins, follow-ups, blockers, growth topics and 3 questions from the app's packet; it never rates or judges anyone. |
+| Prep a 1:1 | **Draft talking points** in Workshop's People runs `/one-on-one <packet>`, or run `/one-on-one <person>` to draft from Workshop's MCP tools in chat. It drafts wins, follow-ups, blockers, growth topics and 3 questions from the app's packet; it never rates or judges anyone. |
 | Technical spec with diagrams | `/tsd <product or repo> [repo ...]` → new session → `/check-docs .work/tsd-<name>/tsd.md` → revise → `/publish tsd-<name>` |
 | Drive it from the browser | Builds in [Workshop](https://github.com/adavidson21/workshop): it runs each step in opencode (see [Dashboard](#dashboard)) |
 | Hands-off build after the plan | Builds: **Approve and build**. It runs tasks, review, and PR text, each step in a new session, and stops only when it needs you (see [Autopilot](#autopilot)) |
@@ -340,7 +340,7 @@ The PAT needs **Code (Read)** and **Work Items (Read)**. The repo must be cloned
 
 ## Prepping a 1:1
 
-`/one-on-one <path to packet.md>` (agent: **people-prep**) drafts talking points for a 1:1 with someone on your team. You normally run it from the 1:1s tab in Workshop's People (**Draft talking points**), which writes the packet and reads the draft back.
+`/one-on-one <path to packet.md>` (agent: **people-prep**) drafts talking points for a 1:1 with someone on your team. You normally run it from the 1:1 tab in Workshop's People (**Draft talking points**), which writes the packet and reads the draft back. With a name instead (`/one-on-one Sam`), it reads the same facts from Workshop's MCP tools (Workshop 1.27.0, with People switched on for AI: `workshop mcp access people on`) and replies with the draft in chat.
 
 1. People gathers what Tasks, its own receipts and notes, and Builds (work delegated to the person) know about the person since your last 1:1 and saves it as `packet.md` in Workshop's working folder (`<dataDir>/.scratch/opencode/oneonones/<person>-<date>/`, removed 7 days after it last changed; `~/.workshop/data/_connectors/opencode/oneonones/` before Workshop's opencode connector 1.18.0). It leaves out the person's name, and concerns from receipts unless you ask for them on that run. Nothing goes in the workspace or `.work`.
 2. The agent reads only that file and writes `draft.md` next to it from `templates/one-on-one.md`: wins to recognize, follow-ups from last time, blockers to ask about, growth topics, and 3 questions to ask.

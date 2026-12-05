@@ -4,6 +4,13 @@ Core has one version (`core/VERSION`). `update.ps1` reads this file to show what
 
 Format: one `## Core <version> (<date>)` heading per release, newest first, with one `- ` line per change. Bump the version in the same pull request.
 
+## Core 4.27.0 (2026-12-05)
+
+`/standup` and `/one-on-one` use Workshop's MCP tools (Workshop 1.27.0) when opencode has them.
+- `/standup` reads Tasks with `tasks_list` (done in the look-back window, today's picks, waiting on others) instead of the data folder's files; the file read stays as the fallback. A waiting task past its follow-up date is a blocker.
+- `/one-on-one <person>` drafts talking points from `person` and `one_on_one_notes` and replies in chat. `/one-on-one <packet.md>` from Workshop's People works as before.
+- people-prep may call only Workshop's read tools; its write tools are switched off for it.
+
 ## Core 4.26.0 (2026-12-04)
 
 Text written as the engineer now has a default reader, so requester messages and briefs stop coming out too technical.

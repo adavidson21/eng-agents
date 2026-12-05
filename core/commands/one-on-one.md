@@ -1,5 +1,5 @@
 ---
-description: "Draft talking points for a 1:1 from a prep packet (written by Workshop's People). Writes draft.md next to it; drafts only. Usage: /one-on-one <path to packet.md>"
+description: "Draft talking points for a 1:1, from a prep packet written by Workshop's People (writes draft.md next to it) or, with a name, from Workshop's MCP tools (replies in chat). Drafts only. Usage: /one-on-one <path to packet.md | person>"
 agent: people-prep
 ---
 
@@ -9,9 +9,16 @@ You draft. The manager decides what to say. You never rate, rank or judge the pe
 
 ## Step 1: Check the argument
 
-- The argument is the full path to a file named `packet.md`. Workshop's People writes it in its own folder, never in the workspace.
-- If the argument is empty, or does not end in `packet.md`, stop and reply: `Usage: /one-on-one <path to packet.md>`.
-- If the file does not exist, stop and reply: "There is no packet at that path. Start the draft again from People in Workshop."
+- **A packet:** the argument is the full path to a file named `packet.md`. Workshop's People writes it in its own folder, never in the workspace. If the file does not exist, stop and reply: "There is no packet at that path. Start the draft again from People in Workshop." Otherwise go to Step 2.
+- **A person:** any other argument is a name, first name or `@handle`. Go to Step 2b.
+- If the argument is empty, stop and reply: `Usage: /one-on-one <path to packet.md | person>`.
+
+## Step 2b: Gather from Workshop (a person)
+
+- Call `workshop_workshop__person` with the argument. If the tool is not available, stop and reply: "Workshop's tools are not connected. Update Workshop (1.27.0 or later), or start the draft from People in Workshop." If it says People is off for AI, stop and reply with its words (it names the command that turns it on). If no one matches, reply with the names `workshop_workshop__people_list` returns and stop.
+- Call `workshop_workshop__one_on_one_notes` with the person and `count` 1 for the last note.
+- Use only what those two tools return, in place of the packet: receipts are Receipts, open follow-ups and the last note are Last 1:1, open tasks with them are Tasks, and goals marked at risk or off track are Growth topics. There are no work items.
+- Write the draft as in Step 3, but reply with it in chat instead of writing a file. Use the person's first name, as Workshop gives it. Skip Step 4.
 
 ## Step 2: Read the packet
 

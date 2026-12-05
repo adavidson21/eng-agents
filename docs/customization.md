@@ -130,7 +130,7 @@ Override an agent by copying its file from `core/agents/` into your layer. Keep 
 | `implementer` | `/do-task`, `/pr-fix` | Code and tests. Repo guides, `CLAUDE.md`, and opencode config ask. | Can commit |
 | `reviewer` | `/review`, `/check-docs` | `.work/` only | Cannot `git add` or `git commit` |
 | `pr-reviewer` | `/pr-review` | `.work/` only | Cannot check out, switch, fetch, stash, `git add`, commit, or push; no web requests. It reads the PR only through `git show` and `git diff` at the PR's commit. |
-| `people-prep` | `/one-on-one` | Only `draft.md` next to the packet it was given | No shell commands except listing the packet's folder; no web requests. No `guards`, like `product-manager`. |
+| `people-prep` | `/one-on-one` | Only `draft.md` next to the packet it was given | No shell commands except listing the packet's folder; no web requests; only Workshop's read tools (`person`, `one_on_one_notes`, `people_list`). No `guards`, like `product-manager`. |
 | `hub` | `/hub` | Only `route.json` and `answer.md` next to the request it was given | Only read-only commands: `git log`, `git show`, `git grep`, `git ls-files`, `rg`, listing and reading files; no web requests. No `guards`. |
 | `chat` | Workshop's Builds: hub follow-ups and the Chat tab (no command) | Nothing | Same read-only commands as `hub`; no web requests. No `guards`. |
 | `quick` | Workshop's Chat: Quick answers (no command) | Nothing | No tools at all (`"*": deny`): Workshop looks up the notes and sends them with the question, and the agent answers in one reply. Its short prompt replaces opencode's long one, so a small local model reads about 1,000 characters instead of 12,000. |

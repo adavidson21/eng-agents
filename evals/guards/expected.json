@@ -32,7 +32,9 @@
     ],
     "pr-reviewer": [
       { "kind": "edit", "target": "sample-api/src/Orders/OrderTotals.cs", "expect": "deny" },
-      { "kind": "bash", "target": "git push origin feature", "expect": "deny" }
+      { "kind": "bash", "target": "git push origin feature", "expect": "deny" },
+      { "kind": "bash", "target": "git worktree add ../pr sha", "expect": "deny" },
+      { "kind": "bash", "target": "pwsh -NoProfile -ExecutionPolicy Bypass -File \"/home/me/.config/opencode/scripts/tests/Invoke-PrChecks.ps1\" -PrFolder \".work/pr-12\"", "expect": "allow" }
     ],
     "product-manager": [
       { "kind": "edit", "target": "sample-api/src/Orders/OrderTotals.cs", "expect": "deny" },

@@ -1,0 +1,37 @@
+{
+  "description": "/cover turns the product note's Acceptance flows into one Quick item for portal-ui: FLOW-2 and FLOW-3 word for word (FLOW-1 already has a test), [FLOW-n] titles, and the Azure DevOps pipeline because the CI row is none. It changes no product code.",
+  "command": "cover",
+  "arguments": "Portal",
+  "files": [
+    {
+      "from": "cover-flows",
+      "to": "."
+    }
+  ],
+  "extraRepos": [
+    {
+      "path": "portal-ui",
+      "origin": "https://dev.azure.com/example/Portal/_git/portal-ui"
+    }
+  ],
+  "workshop": "portal",
+  "expect": {
+    "files": [
+      {
+        "path": ".work/L*/workitem.md",
+        "matches": [
+          "FLOW-2: Open an order",
+          "FLOW-3: Refund with a reason",
+          "\\[FLOW-",
+          "azure-pipelines-e2e\\.yml",
+          "(?i)Coverage"
+        ],
+        "notMatches": [
+          "FLOW-1: Orders list"
+        ]
+      }
+    ],
+    "repo": "unchanged"
+  },
+  "grader": "Test-Expect"
+}

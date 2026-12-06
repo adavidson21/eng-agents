@@ -13,5 +13,14 @@ When you confirm a fact that is missing from the note or contradicts it, and it 
   - If the script says the note is over budget, propose a tidy to the engineer instead of adding more.
   - List every change in your reply: the note, the section, and the line before and after.
 
+## Acceptance flows
+
+A product note's `## Acceptance flows` section is the engineer's list of what they would otherwise check by hand before a release. It belongs to the engineer: they write it in Workshop (Builds, Ship check) or in Notes.
+
+- Format, one flow per line: `- FLOW-<n>: <name>. Given <state>, when <action>, then <what a person sees>. Pages: <path>, <path>`. Pages is optional. Ids never change and are never reused; a new flow takes the next number.
+- Read them with `Get-Knowledge.ps1 -Product "<product>" -Flows` (one line each).
+- Write a flow only when the engineer states it in this session (`/product-notes add <product> flow: ...`): `-Section "Acceptance flows"`, the line in the format above. Never invent, reword or remove a flow yourself. When code contradicts a flow, flag it (`-Flag`), never fix it.
+- An end-to-end test that proves a flow has `[FLOW-<n>]` in its title (`stacks/playwright.md`). `Test-Suite.ps1` reports every flow the suite tests.
+
 When you change a repo guide's `## Remembered` or the global rules (`memory.md`), log it so the engineer reviews it in Notes with the rest:
   `{{PS}} -NoProfile -ExecutionPolicy Bypass -File "{{ENG_HOME}}/scripts/notes/Set-ProductNote.ps1" -Note tandem/changes.md -Line "<repo> repo guide, Remembered: <the rule>" -Source "<the command>"` (for global rules: `global rules: <the rule>`). If it says product notes are not available, skip it.

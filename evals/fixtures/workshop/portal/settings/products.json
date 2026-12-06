@@ -1,0 +1,1 @@
+{ "schema": "settings.products", "version": 1, "items": [ { "id": "p_portal", "updatedAt": 1, "name": "Portal", "slug": "portal", "alsoCalled": ["customer portal"], "repos": ["portal-ui"] } ] }

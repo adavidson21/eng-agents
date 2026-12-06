@@ -14,6 +14,10 @@
     - With -Base, tests in files the branch added or changed (git diff --name-only <Base>...HEAD under Folder, or
       any *.spec.* / *.test.* / *.e2e.* file) are the item's new tests; "[AC-<n>]" in their titles says which
       acceptance criteria they cover.
+    - "[FLOW-<n>]" in any test's title ties it to the product note's Acceptance flow FLOW-<n> (Core 4.28.0):
+      results list every flow the suite tests, as pass, flaky or fail (worst of its tests), under flows.
+    - An optional Install row (for example npm ci) runs first when the folder has no node_modules, so a fresh
+      worktree (a teammate's PR, /pr-review run) can run the suite.
 
     It never fails the calling command: a failing suite is "Tests: FAIL", anything that keeps the suite from
     running (no table, no result file, timeout) is "Tests: SKIPPED <why>".
@@ -116,31 +120,40 @@ Remove-Item -LiteralPath $json, $log -ErrorAction SilentlyContinue
 
 # ------------------------------------------------------------------ run it
 
+function Invoke-Shell([string]$Line, [string]$Log, [int]$Seconds) {
+    $isWin = ($env:OS -eq 'Windows_NT')
+    $si = New-Object System.Diagnostics.ProcessStartInfo
+    if ($isWin) { $si.FileName = 'cmd.exe'; $si.Arguments = '/d /s /c "' + $Line + ' > "' + $Log + '" 2>&1"' }
+    else { $si.FileName = '/bin/sh'; $si.Arguments = '-c "' + ($Line -replace '"', '\"') + ' > \"' + $Log + '\" 2>&1"' }
+    $si.WorkingDirectory = $repoFull
+    $si.UseShellExecute = $false
+    $si.EnvironmentVariables['PLAYWRIGHT_JSON_OUTPUT_NAME'] = $json
+    $si.EnvironmentVariables['CI'] = '1'
+    $p = [System.Diagnostics.Process]::Start($si)
+    if (-not $p.WaitForExit($Seconds * 1000)) { try { $p.Kill() } catch {}; return $null }
+    return $p.ExitCode
+}
+
+if ($table['install'] -and -not (Test-Path -LiteralPath (Join-Path $repoFull 'node_modules'))) {
+    $ilog = Join-Path $out "install-$Name.txt"
+    $icode = Invoke-Shell $table['install'] $ilog $TimeoutSeconds
+    if ($null -eq $icode) { Done "Tests: SKIPPED the Install command ran longer than $TimeoutSeconds seconds" }
+    if ($icode -ne 0) { Done "Tests: SKIPPED the Install command failed (exit code $icode, see $ilog)" }
+}
+
 $cmd = $table['command']
 if ($runner -eq 'playwright') {
     $extra = "--reporter=line,json --retries=$Retries"
     if ($cmd -match '^\s*(npm|pnpm|yarn)\s+(run\s+)?\S+' -and $cmd -notmatch '\s--(\s|$)') { $cmd = "$cmd -- $extra" } else { $cmd = "$cmd $extra" }
 }
 
-$isWin = ($env:OS -eq 'Windows_NT')
-$psi = New-Object System.Diagnostics.ProcessStartInfo
-if ($isWin) { $psi.FileName = 'cmd.exe'; $psi.Arguments = '/d /s /c "' + $cmd + ' > "' + $log + '" 2>&1"' }
-else { $psi.FileName = '/bin/sh'; $psi.Arguments = '-c "' + ($cmd -replace '"', '\"') + ' > \"' + $log + '\" 2>&1"' }
-$psi.WorkingDirectory = $repoFull
-$psi.UseShellExecute = $false
-$psi.EnvironmentVariables['PLAYWRIGHT_JSON_OUTPUT_NAME'] = $json
-$psi.EnvironmentVariables['CI'] = '1'
-$proc = [System.Diagnostics.Process]::Start($psi)
-if (-not $proc.WaitForExit($TimeoutSeconds * 1000)) {
-    try { $proc.Kill() } catch {}
-    Done "Tests: SKIPPED the suite ran longer than $TimeoutSeconds seconds"
-}
-$code = $proc.ExitCode
+$code = Invoke-Shell $cmd $log $TimeoutSeconds
+if ($null -eq $code) { Done "Tests: SKIPPED the suite ran longer than $TimeoutSeconds seconds" }
 
 $result = [ordered]@{
     version = 1; name = $Name; verdict = 'skipped'; reason = $null; runner = $runner; command = $table['command']
     passed = 0; failed = 0; flaky = 0; skipped = 0
-    failures = @(); preExisting = @(); flakyTests = @(); newTests = @(); acceptance = @()
+    failures = @(); preExisting = @(); flakyTests = @(); newTests = @(); acceptance = @(); flows = @()
     at = (Get-Date).ToUniversalTime().ToString('o')
 }
 function Save-Result {
@@ -192,7 +205,18 @@ $pre = New-Object System.Collections.ArrayList
 $flaky = New-Object System.Collections.ArrayList
 $new = New-Object System.Collections.ArrayList
 $acs = New-Object System.Collections.ArrayList
+$flowState = @{}
+$rank = @{ pass = 0; flaky = 1; fail = 2 }
 foreach ($t in $tests) {
+    if ($t.status -ne 'skipped') {
+        $st = switch ($t.status) { 'expected' { 'pass' } 'flaky' { 'flaky' } default { 'fail' } }
+        foreach ($m in [regex]::Matches($t.title, '\[(FLOW-\d+)\]')) {
+            $id = $m.Groups[1].Value.ToUpperInvariant()
+            if (-not $flowState.ContainsKey($id)) { $flowState[$id] = [pscustomobject]@{ id = $id; status = $st; tests = 0 } }
+            elseif ($rank[$st] -gt $rank[$flowState[$id].status]) { $flowState[$id].status = $st }
+            $flowState[$id].tests++
+        }
+    }
     $row = [pscustomobject]@{ file = $t.file; title = $t.title }
     switch ($t.status) {
         'expected' { $result.passed++ }
@@ -213,6 +237,7 @@ $result.preExisting = @($pre | Select-Object -First 30)
 $result.flakyTests = @($flaky | Select-Object -First 30)
 $result.newTests = @($new | Select-Object -First 50)
 $result.acceptance = @($acs | Sort-Object { [int]($_ -replace '\D', '') })
+$result.flows = @($flowState.Values | Sort-Object { [int]($_.id -replace '\D', '') })
 
 if (-not $tests.Count) { $result.reason = 'no tests found'; Save-Result; Done "Tests: SKIPPED the suite found no tests" }
 
@@ -225,6 +250,10 @@ if ($new.Count) {
 if ($result.flaky) { $parts += "$($result.flaky) flaky" }
 if ($pre.Count) { $parts += "$($pre.Count) failing before this change" }
 if ($result.skipped) { $parts += "$($result.skipped) skipped" }
+if ($result.flows.Count) {
+    $bad = @($result.flows | Where-Object { $_.status -eq 'fail' } | ForEach-Object { $_.id })
+    $parts += "$($result.flows.Count) flows" + $(if ($bad.Count) { " (failing: " + ($bad -join ', ') + ")" } else { "" })
+}
 
 if ($result.failed) {
     $result.verdict = 'fail'; Save-Result

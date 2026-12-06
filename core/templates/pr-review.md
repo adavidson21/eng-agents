@@ -9,6 +9,17 @@ Risk: <low | medium | high>
 
 <Two or three sentences: what the PR changes and why, in plain words.>
 
+## Checks
+
+Tests: <the Tests line from Invoke-PrChecks.ps1, or "not run (add run to run them)">
+UI: <the UI line, or "not run">
+
+| Flow | Touched by | Status |
+|---|---|---|
+| <FLOW-n name, from the product note's Acceptance flows> | <the changed file or page that touches it> | <Passing / Failing / Flaky / No test / Not run> |
+
+<"No Acceptance flows for this product" or "The diff touches no Acceptance flow" when the table would be empty; then delete the table.>
+
 ## Intent
 
 | Criterion | Status | Evidence |

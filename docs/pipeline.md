@@ -40,7 +40,9 @@ The main flows are in the [README](../README.md#daily-use). Everything else:
 | Cloudflare (your own computer, with Workshop's Cloudflare connector on) | `/cloudflare <what you want>` proposes a change set (DNS, a Worker on a custom domain, Pages projects and variables, rollbacks) that you approve in Workshop's Approvals; `/cloudflare why <worker or project>` reads a failed build's log; `/cloudflare cf-<name> check` confirms what was applied. Agents never hold the token and never apply anything. |
 | New repo in the workspace | `/onboard-repo <folder>` |
 | New product, ready for its first build | `/onboard-product <product>` (repo guides, product note, gaps to answer, a trial run) |
-| Regression tests for a product that has few | `/cover <product> [-- <area>]` (one hands-off Quick change per UI repo that adds end-to-end tests) |
+| The flows you check by hand before a release | `/product-notes add <product> flow: Given ..., when ..., then ...`, or Workshop's Builds, Ship check. They are the product note's Acceptance flows, `FLOW-<n>`. |
+| Regression tests for a product that has few | `/cover <product> [-- <area>]` (one hands-off Quick change per UI repo that turns its Acceptance flows, else its main pages, into end-to-end tests, and adds an Azure DevOps pipeline when none runs them) |
+| Prove a teammate's PR without clicking through it | `/pr-review <PR> run`: the regression suite and UI checks on the PR's commit, in a throwaway worktree, and which Acceptance flows it touches (Passing, Failing, No test) |
 | Your code review comments (Send back in Workshop) | `/revise <id>`: each comment becomes a fix task, an answer or a declined note; comments marked as rules are remembered. Workshop runs it, then the build comes back to Publish as the next revision. |
 | A published PR's CI failed, or it conflicts with its base | `/pr-fix <id> ci` or `/pr-fix <id> conflict`: fixes it on the branch (a merge of the base for a conflict) and never pushes. Workshop runs it after Publish and shows **Push fix**. |
 | Work item in another ADO collection | `/start <id> <lane> <repo folder or connection>` |

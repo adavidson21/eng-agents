@@ -52,7 +52,8 @@ process.exit(Number(fs.readFileSync("exit.txt", "utf8").trim()) || 0);
 try {
     $ok = @{ t = 'submits a claim [FLOW-1]'; s = 'expected' }
     $ui = New-Repo "claims-ui" @($ok, @{ t = 'approves [FLOW-3]'; s = 'expected' }) @($ok, @{ t = 'approves [FLOW-3]'; s = 'unexpected' }) "1"
-    $api = New-Repo "claims-api" @(@{ t = 'lists [FLOW-2]'; s = 'expected' }) @(@{ t = 'lists [FLOW-2]'; s = 'expected' }, @{ t = 'approves amount [FLOW-3]'; s = 'expected' }) "0"
+    # Two tests on main: Windows PowerShell 5.1's ConvertTo-Json flattens a one-test fake report (the fixture, not the script).
+    $api = New-Repo "claims-api" @(@{ t = 'lists [FLOW-2]'; s = 'expected' }, @{ t = 'health'; s = 'expected' }) @(@{ t = 'lists [FLOW-2]'; s = 'expected' }, @{ t = 'approves amount [FLOW-3]'; s = 'expected' }) "0"
 
     Push-Location $root
     try { $r = & $script -Folder ".work/validate-claims-1" -Repos "claims-ui,claims-api" -Ref "release/12-10" -NoFetch } finally { Pop-Location }

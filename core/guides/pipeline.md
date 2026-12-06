@@ -120,7 +120,7 @@ Autopilot runs `/start <id> feature auto`, `/spec <id> auto`, then `/approve <id
 
 ## Backfilled regression tests
 
-`/cover <product> [-- <area>]` makes one local Quick change per UI repo, with `- Coverage: <product>` in `workitem.md`, that adds end-to-end tests for what pages do today and changes no product code. Workshop builds it hands-off like a trial run; you publish its PR. From then on every build runs those tests (`Test-Suite.ps1`). When the product note has Acceptance flows, the tests come from them, titled `[FLOW-<n>]`, and an Azure DevOps repo with no CI for them also gets `azure-pipelines-e2e.yml`. `/pr-review <PR> run` runs the same suite on a teammate's PR and reports the flows it touches.
+`/cover <product> [-- <area>]` makes one local Quick change per UI repo, with `- Coverage: <product>` in `workitem.md`, that adds end-to-end tests for what pages do today and changes no product code. Workshop builds it hands-off like a trial run; you publish its PR. From then on every build runs those tests (`Test-Suite.ps1`). When the product note has Acceptance flows, the tests come from them, titled `[FLOW-<n>]`, and an Azure DevOps repo with no CI for them also gets `azure-pipelines-e2e.yml`. `/pr-review <PR> run` runs the same suite on a teammate's PR and reports the flows it touches. `/validate <product> [-- <branch>]` runs it on a release branch across every repo of the product (`Invoke-ReleaseChecks.ps1`) and writes `.work/validate-<product>-<time>/` with `evidence.md` (expected against what the test saw, the likely commit) and a `Release:` line; you decide in Workshop's Ship check.
 
 ## Conventions
 

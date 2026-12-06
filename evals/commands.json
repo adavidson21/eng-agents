@@ -62,8 +62,8 @@
       "command": "cloudflare",
       "agent": "investigator",
       "tokens": 5391,
-      "readTokens": 4012,
-      "hash": "e5679dfe88eb",
+      "readTokens": 4089,
+      "hash": "ab52ab5a43f0",
       "files": [
         "core/AGENTS.md",
         "core/agents/investigator.md",
@@ -104,8 +104,8 @@
       "command": "do-task",
       "agent": "implementer",
       "tokens": 6505,
-      "readTokens": 4012,
-      "hash": "f9bc5612e38c",
+      "readTokens": 4089,
+      "hash": "029b7f39ad6c",
       "files": [
         "core/AGENTS.md",
         "core/agents/implementer.md",
@@ -230,8 +230,8 @@
       "command": "pr-fix",
       "agent": "implementer",
       "tokens": 5376,
-      "readTokens": 4012,
-      "hash": "85a9650d2408",
+      "readTokens": 4089,
+      "hash": "82eb7a24276c",
       "files": [
         "core/AGENTS.md",
         "core/agents/implementer.md",
@@ -260,8 +260,8 @@
       "command": "pr",
       "agent": "writer",
       "tokens": 4538,
-      "readTokens": 4258,
-      "hash": "c59c8e4195a9",
+      "readTokens": 4334,
+      "hash": "d6bfafe3696b",
       "files": [
         "core/AGENTS.md",
         "core/agents/writer.md",
@@ -360,8 +360,8 @@
       "command": "review",
       "agent": "reviewer",
       "tokens": 6921,
-      "readTokens": 4490,
-      "hash": "c658428784bd",
+      "readTokens": 4567,
+      "hash": "f468365d2061",
       "files": [
         "core/AGENTS.md",
         "core/agents/reviewer.md",
@@ -378,8 +378,8 @@
       "command": "revise",
       "agent": "writer",
       "tokens": 5031,
-      "readTokens": 4308,
-      "hash": "3bb20ed881df",
+      "readTokens": 4385,
+      "hash": "84052df3c79e",
       "files": [
         "core/AGENTS.md",
         "core/agents/writer.md",
@@ -498,8 +498,8 @@
       "command": "start",
       "agent": "planner",
       "tokens": 7953,
-      "readTokens": 4998,
-      "hash": "e60404d15f3a",
+      "readTokens": 5075,
+      "hash": "80524f310206",
       "files": [
         "core/AGENTS.md",
         "core/agents/planner.md",
@@ -584,6 +584,20 @@
         "core/templates/tsd-diagrams.md",
         "core/templates/tsd-inventory.md",
         "core/templates/tsd.md"
+      ]
+    },
+    {
+      "command": "validate",
+      "agent": "investigator",
+      "tokens": 4390,
+      "readTokens": 0,
+      "hash": "506f3a9a5cbb",
+      "files": [
+        "core/AGENTS.md",
+        "core/agents/investigator.md",
+        "core/commands/validate.md",
+        "core/scripts/notes/Get-Knowledge.ps1",
+        "core/scripts/tests/Invoke-ReleaseChecks.ps1"
       ]
     }
   ]

@@ -4,6 +4,12 @@ Core has one version (`core/VERSION`). `update.ps1` reads this file to show what
 
 Format: one `## Core <version> (<date>)` heading per release, newest first, with one `- ` line per change. Bump the version in the same pull request.
 
+## Core 4.29.0 (2026-12-06)
+
+Release checks: one guided run per release, with the ship decision left to you.
+- **`/validate <product> [-- <branch>]`** runs every repo of the product against its own suite and UI checks on the branch (or the default branch), through the new `Invoke-ReleaseChecks.ps1`: a throwaway worktree per repo, old failures from the default branch not blamed on the release, results merged across repos (flows worst-wins). It writes `.work/validate-<product>-<time>/` with `checks.md` (a `Release:` line), `tests/results-after.json` and `evidence.md`: per failing or flaky flow, what it expected, what the test saw, the likely commit and one thing to check by hand. Never posts, pushes or merges.
+- Workshop 1.30.0 (Builds, Ship check) starts it from a release check and records your decision: Ship, Send back, Checked by hand, or Ship anyway with a reason.
+
 ## Core 4.28.0 (2026-12-06)
 
 Validation without clicking through it: the flows you check by hand become tests, CI runs them, and teammates' PRs get the same proof.

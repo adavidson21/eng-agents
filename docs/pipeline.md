@@ -41,6 +41,7 @@ The main flows are in the [README](../README.md#daily-use). Everything else:
 | New repo in the workspace | `/onboard-repo <folder>` |
 | New product, ready for its first build | `/onboard-product <product>` (repo guides, product note, gaps to answer, a trial run) |
 | The flows you check by hand before a release | `/product-notes add <product> flow: Given ..., when ..., then ...`, or Workshop's Builds, Ship check. They are the product note's Acceptance flows, `FLOW-<n>`. |
+| Release check: can this branch ship? | `/validate <product> [-- <branch>]` (runs every repo's suite on the branch in throwaway worktrees, then writes the evidence for each failing or flaky Acceptance flow; Workshop's Ship check starts it and records your decision) |
 | Regression tests for a product that has few | `/cover <product> [-- <area>]` (one hands-off Quick change per UI repo that turns its Acceptance flows, else its main pages, into end-to-end tests, and adds an Azure DevOps pipeline when none runs them) |
 | Prove a teammate's PR without clicking through it | `/pr-review <PR> run`: the regression suite and UI checks on the PR's commit, in a throwaway worktree, and which Acceptance flows it touches (Passing, Failing, No test) |
 | Your code review comments (Send back in Workshop) | `/revise <id>`: each comment becomes a fix task, an answer or a declined note; comments marked as rules are remembered. Workshop runs it, then the build comes back to Publish as the next revision. |

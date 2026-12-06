@@ -134,7 +134,7 @@ Override an agent by copying its file from `core/agents/` into your layer. Keep 
 | `hub` | `/hub` | Only `route.json` and `answer.md` next to the request it was given | Only read-only commands: `git log`, `git show`, `git grep`, `git ls-files`, `rg`, listing and reading files; no web requests. No `guards`. |
 | `chat` | Workshop's Builds: hub follow-ups and the Chat tab (no command) | Nothing | Same read-only commands as `hub`; no web requests. No `guards`. |
 | `quick` | Workshop's Chat: Quick answers (no command) | Nothing | No tools at all (`"*": deny`): Workshop looks up the notes and sends them with the question, and the agent answers in one reply. Its short prompt replaces opencode's long one, so a small local model reads about 1,000 characters instead of 12,000. |
-| `investigator` | `/bug`, `/spike`, `/triage`, `/onboard-repo`, `/onboard-product`, `/cover`, `/cloudflare` | `.work/`. A repo guide and `.git/info/exclude` ask. | Cannot `git add` or `git commit` |
+| `investigator` | `/bug`, `/spike`, `/triage`, `/onboard-repo`, `/onboard-product`, `/cover`, `/validate`, `/cloudflare` | `.work/`. A repo guide and `.git/info/exclude` ask. | Cannot `git add` or `git commit` |
 | `product-manager` | `/scope`, `/refine`, `/shape`, `/slice`, `/backlog` | `.work/scope-*/`, `.work/refine-*/` and `.work/shape-*/` only | Only `git log` and `Export-Backlog.ps1` (pushing to ADO asks) |
 | `writer` | `/pr`, `/docs`, `/tsd`, `/publish`, `/memory`, `/retro`, `/handoff`, `/revise`, `/teach`, `/product-notes` | Any `*.md` file, `docs/`, `.work/`, the global memory file. opencode config asks. | Cannot `git add` or `git commit` |
 

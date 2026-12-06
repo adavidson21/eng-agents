@@ -89,3 +89,5 @@ All tests must run locally with **no database, no real backend, and no shared en
 Each repo guide has a `Stack:` line (for example `Stack: dotnet, angular`). Before you plan, write, test or review code in a repo, read `{{ENG_HOME}}/stacks/<stack>.md` for each stack it names: its testing rules and review checklist. If the repo guide has no `Stack:` line, read every file in that folder except `README.md`, and tell the engineer once: "`<repo>`'s guide has no Stack line. Run `/onboard-repo <repo>` to add it."
 
 A task is **not done** until its verify command passes and the output is recorded in `progress.md`.
+
+**Acceptance flows.** When the product note has `## Acceptance flows` (`Get-Knowledge.ps1 -Product "<product>" -Flows`), a change is not done while a flow it touches (its pages, or the behavior its steps name) has no passing `[FLOW-<n>]` test in a repo with a Regression tests table. Add or update that test as part of the change; never change what a flow says.

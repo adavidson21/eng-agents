@@ -27,6 +27,8 @@ tags: [product, product/{{slug}}]
 
 ## Business rules
 
+## Acceptance flows
+
 ## Gotchas
 
 ## Who to ask
@@ -137,6 +139,28 @@ function Get-ProductNotesHome {
     if (-not (Test-Path -LiteralPath (Join-Path $dataDir "notes") -PathType Container) -and (Test-Path -LiteralPath (Join-Path $dataDir "folio") -PathType Container)) { $folder = "folio" }
     $notesDir = Join-Path $dataDir $folder
     return @{ Ok = $true; Reason = ""; DataDir = $dataDir; Folder = $folder; NotesDir = $notesDir; ProductsDir = (Join-Path $notesDir "products") }
+}
+
+# The product note's "## Acceptance flows": the flows the engineer checks before a release, one line each:
+#   - FLOW-<n>: <name>. Given <state>, when <action>, then <what a person sees>. Pages: <path>, <path>
+# Pages is optional. Returns one object per flow: Id, Name, Steps (the Given/when/then text), Pages (array).
+# Workshop's Ship check reads the same lines (apps/builds/js/runs/flows.js); keep the two in step.
+function Get-AcceptanceFlows([string]$Text) {
+    $flows = [System.Collections.Generic.List[object]]::new()
+    if (-not $Text) { return @() }
+    $in = $false
+    foreach ($line in ($Text -split "\r?\n")) {
+        if ($line -match '^##\s+(.+?)\s*$') { $in = ($Matches[1].Trim() -ieq 'Acceptance flows'); continue }
+        if (-not $in) { continue }
+        if ($line -notmatch '^\s*[-*]\s+(FLOW-\d+)\s*[:.]\s*(.+?)\s*$') { continue }
+        $id = $Matches[1].ToUpperInvariant(); $rest = $Matches[2] -replace '(\s*\((\d{4}-\d\d-\d\d|check:)[^)]*\))+\s*$', ''
+        $pages = @()
+        if ($rest -match '^(.*?)\s*Pages:\s*(.+)$') { $rest = $Matches[1].Trim(); $pages = @($Matches[2] -split ',' | ForEach-Object { $_.Trim().Trim('`').TrimEnd('.') } | Where-Object { $_ }) }
+        $name = $rest; $steps = ''
+        if ($rest -match '^(.*?)[.:]\s+((?i:given)\b.*)$') { $name = $Matches[1].Trim(); $steps = $Matches[2].Trim() }
+        $flows.Add([pscustomobject]@{ Id = $id; Name = $name.TrimEnd('.'); Steps = $steps; Pages = $pages })
+    }
+    return $flows.ToArray()
 }
 
 # A product name as a Workshop file name: lowercase letters, digits and -, at most 40 characters.

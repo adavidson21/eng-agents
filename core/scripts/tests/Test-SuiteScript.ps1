@@ -92,6 +92,28 @@ process.exit(Number(fs.readFileSync("exit.txt", "utf8").trim()) || 0);
     $r = & $script -WorkFolder $wf -Repo $repo -Guide $guide -Name after -Base base
     Check "after: a newly failing old test fails the run" ((Last $r) -match '^Tests: FAIL 1 failed, 1 passed, 1 new \(AC-1\), 1 failing before this change\. First: Orders > lists orders \(orders.spec.ts\)$') (Last $r)
 
+    # Acceptance flows: [FLOW-n] in any test's title, worst status wins. (The renamed csv test counts as a new failure.)
+    Set-Content -LiteralPath (Join-Path $repo "report.json") -Value (Report @(
+        @{ f = 'old'; s = (Spec 'lists orders [FLOW-1]' 'expected') },
+        @{ f = 'old'; s = (Spec 'exports csv [FLOW-2]' 'unexpected' 'Expected 3 rows') },
+        @{ f = 'new'; s = (Spec 'saves a reason [AC-1] [FLOW-3]' 'expected') },
+        @{ f = 'new'; s = (Spec 'shows the reason [FLOW-3]' 'flaky') }))
+    $r = & $script -WorkFolder $wf -Repo $repo -Guide $guide -Name after -Base base
+    Check "flows: counted and failing ones named" ((Last $r) -eq 'Tests: FAIL 1 failed, 2 passed, 2 new (AC-1), 1 flaky, 3 flows (failing: FLOW-2). First: Orders > exports csv [FLOW-2] (orders.spec.ts)') (Last $r)
+    $a = Get-Content -LiteralPath (Join-Path $wf "tests/results-after.json") -Raw | ConvertFrom-Json
+    Check "flows: results file" ((@($a.flows | ForEach-Object { "$($_.id)=$($_.status)/$($_.tests)" }) -join ',') -eq 'FLOW-1=pass/1,FLOW-2=fail/1,FLOW-3=flaky/2') ($a.flows | ConvertTo-Json -Compress)
+
+    # Install runs first when there is no node_modules, and not again once there is.
+    Set-Content -LiteralPath $guide -Value "# Guide`n`n## Regression tests`n`n| Field | Value |`n|---|---|`n| Install | ``node -e `"require('fs').mkdirSync('node_modules');require('fs').appendFileSync('installs.txt','x')`"`` |`n| Command | ``node fake.mjs`` |`n| Folder | ``e2e/`` |`n"
+    $r = & $script -WorkFolder $wf -Repo $repo -Guide $guide -Name after
+    $r = & $script -WorkFolder $wf -Repo $repo -Guide $guide -Name after
+    Check "install: runs once, before the suite" ((Test-Path (Join-Path $repo "node_modules")) -and (Get-Content -LiteralPath (Join-Path $repo "installs.txt") -Raw).Trim() -eq 'x' -and (Last $r) -match '^Tests: (PASS|FAIL)') "$(Last $r)"
+    Remove-Item -LiteralPath (Join-Path $repo "node_modules") -Recurse -Force
+    Set-Content -LiteralPath $guide -Value "# Guide`n`n## Regression tests`n`n| Field | Value |`n|---|---|`n| Install | ``node -e `"process.exit(3)`"`` |`n| Command | ``node fake.mjs`` |`n"
+    $r = & $script -WorkFolder $wf -Repo $repo -Guide $guide -Name after
+    Check "install: a failing install skips the suite" ((Last $r) -match '^Tests: SKIPPED the Install command failed \(exit code 3') (Last $r)
+    Set-Content -LiteralPath $guide -Value "# Guide`n`n## Regression tests`n`n| Field | Value |`n|---|---|`n| Command | ``node fake.mjs`` |`n| Runner | playwright |`n| Folder | ``e2e/`` |`n"
+
     # No report: skipped, never failed.
     Remove-Item -LiteralPath (Join-Path $repo "report.json")
     $r = & $script -WorkFolder $wf -Repo $repo -Guide $guide -Name after

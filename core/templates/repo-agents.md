@@ -61,13 +61,15 @@ Only for a repo with pages people use. Workshop's factory starts the app with th
 
 ## Regression tests
 
-Only for a repo with an end-to-end suite (Playwright). Workshop's factory runs the whole suite at `/start`, `/review` and `/pr` (`Test-Suite.ps1`), and every build adds a test per visible acceptance criterion, titled with `[AC-<n>]`. Leave the section out until the repo has one (`/cover` sets it up).
+Only for a repo with an end-to-end suite (Playwright). Workshop's factory runs the whole suite at `/start`, `/review` and `/pr` (`Test-Suite.ps1`), and every build adds a test per visible acceptance criterion, titled with `[AC-<n>]`. Leave the section out until the repo has one (`/cover` sets it up). Install runs first in a fresh worktree (`/pr-review run`); CI `none` means `/cover` adds `azure-pipelines-e2e.yml` from Tandem's templates.
 
 | Field | Value |
 |---|---|
+| Install | `<installs packages in a fresh checkout, for example npm ci; leave the row out if none is needed>` |
 | Command | `<runs the whole suite, for example npx playwright test>` |
 | Runner | `<playwright, or other (pass or fail only)>` |
 | Folder | `<where the tests live, for example e2e/>` |
+| CI | `<the pipeline file that runs this suite on every pull request, or none>` |
 
 ## Architecture
 

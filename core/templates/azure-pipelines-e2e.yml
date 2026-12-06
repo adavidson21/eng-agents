@@ -1,0 +1,69 @@
+# End-to-end tests on every pull request (Tandem Core 4.28.0, template from eng-agents core/templates).
+# Runs the repo's Playwright suite with every API mocked (no database, no real backend, no shared environment),
+# publishes the results to the pull request's Tests tab, and keeps the HTML report, screenshots and traces as
+# pipeline artifacts. Test titles carry [AC-n] and [FLOW-n], so a failing flow is named in the Tests tab.
+#
+# Fill the three values under variables from the repo guide's Regression tests table (Install, Command, Folder),
+# commit this file as azure-pipelines-e2e.yml (or under the repo's pipelines folder), then in Azure DevOps:
+#   1. Pipelines > New pipeline > Azure Repos Git > this repo > Existing YAML file > this file. Save.
+#   2. Repos > Branches > main > Branch policies > Build validation > add this pipeline (Required).
+# Step 2 is what makes it run on every pull request into main; the pr: block below does nothing in Azure Repos.
+#
+# Playwright: in playwright.config, keep reporter configurable or let CI set it. This pipeline passes
+# --reporter=junit,html on the command line and sets PLAYWRIGHT_JUNIT_OUTPUT_NAME.
+
+trigger: none
+
+pr:
+  branches:
+    include: [main]
+
+pool:
+  vmImage: ubuntu-latest
+
+variables:
+  installCommand: 'npm ci'                    # Regression tests: Install
+  testCommand: 'npx playwright test'          # Regression tests: Command (an npm script needs a trailing --, e.g. 'npm run e2e --')
+  testFolder: 'e2e'                           # Regression tests: Folder (where the tests live)
+  nodeVersion: '22.x'
+  CI: 'true'
+  PLAYWRIGHT_JUNIT_OUTPUT_NAME: '$(Build.ArtifactStagingDirectory)/e2e/junit.xml'
+  PLAYWRIGHT_HTML_REPORT: '$(Build.ArtifactStagingDirectory)/e2e/report'
+  PLAYWRIGHT_HTML_OPEN: 'never'
+
+steps:
+  - task: NodeTool@0
+    inputs:
+      versionSpec: '$(nodeVersion)'
+    displayName: Use Node
+
+  - script: $(installCommand)
+    displayName: Install packages
+
+  - script: npx playwright install --with-deps chromium
+    displayName: Install Chromium
+
+  - script: $(testCommand) --reporter=junit,html --retries=1 --trace=retain-on-failure
+    displayName: End-to-end tests
+
+  - task: PublishTestResults@2
+    condition: succeededOrFailed()
+    inputs:
+      testResultsFormat: JUnit
+      testResultsFiles: '$(Build.ArtifactStagingDirectory)/e2e/junit.xml'
+      testRunTitle: 'End-to-end ($(testFolder))'
+      failTaskOnFailedTests: true
+    displayName: Publish test results
+
+  - script: |
+      mkdir -p "$(Build.ArtifactStagingDirectory)/e2e/test-results"
+      if [ -d test-results ]; then cp -r test-results/. "$(Build.ArtifactStagingDirectory)/e2e/test-results/"; fi
+    condition: succeededOrFailed()
+    displayName: Collect screenshots and traces
+
+  - task: PublishPipelineArtifact@1
+    condition: succeededOrFailed()
+    inputs:
+      targetPath: '$(Build.ArtifactStagingDirectory)/e2e'
+      artifact: 'e2e-report-$(System.JobAttempt)'
+    displayName: Keep the report, screenshots and traces

@@ -4,6 +4,7 @@
 #>
 
 $script:EvalsRoot = Split-Path $PSScriptRoot -Parent
+$script:OuterWorkshopHome = $env:WORKSHOP_HOME
 $script:RepoRoot = Split-Path $script:EvalsRoot -Parent
 $script:Utf8 = New-Object System.Text.UTF8Encoding($false)
 
@@ -62,6 +63,29 @@ function New-EvalWorkspace {
     Copy-Item -Path (Join-Path $script:EvalsRoot "workspace/*") -Destination $Root -Recurse -Force
     # Extra input files for a case (a doc with planted mistakes, a request note), before the first commit.
     foreach ($x in (Get-CaseList $Case.files)) { Copy-Overlay (Join-Path $script:EvalsRoot "fixtures/extra/$($x.from)") (Join-Path $Root $x.to) }
+    # More repos a case laid down with files (a UI repo for /cover): each becomes a git repo with one commit, and an
+    # origin URL when the case gives one (no network: nothing is fetched or pushed).
+    foreach ($x in (Get-CaseList $Case.extraRepos)) {
+        $r = Join-Path $Root $x.path
+        Invoke-EvalGit $r @("init", "-q", "-b", "main") | Out-Null
+        Invoke-EvalGit $r @("config", "user.email", "evals@example.invalid") | Out-Null
+        Invoke-EvalGit $r @("config", "user.name", "Tandem evals") | Out-Null
+        Invoke-EvalGit $r @("config", "commit.gpgsign", "false") | Out-Null
+        if ($x.origin) { Invoke-EvalGit $r @("remote", "add", "origin", $x.origin) | Out-Null }
+        Invoke-EvalGit $r @("add", "-A") | Out-Null
+        Invoke-EvalGit $r @("commit", "-q", "-m", "Initial") | Out-Null
+    }
+    # A made-up Workshop (product notes, Settings) from fixtures/workshop/<name>, next to the workspace, so
+    # Get-Knowledge.ps1 never reads your real Workshop. Without one, WORKSHOP_HOME is what it was before the run.
+    if ($Case.workshop) {
+        $wsHome = "$Root-workshop"
+        $data = Join-Path $wsHome "data"
+        New-Item -ItemType Directory -Path $data -Force | Out-Null
+        Copy-Item -Path (Join-Path $script:EvalsRoot "fixtures/workshop/$($Case.workshop)/*") -Destination $data -Recurse -Force
+        [IO.File]::WriteAllText((Join-Path $wsHome "config.json"), (@{ dataDir = $data } | ConvertTo-Json))
+        $env:WORKSHOP_HOME = $wsHome
+    } elseif ($null -ne $script:OuterWorkshopHome) { $env:WORKSHOP_HOME = $script:OuterWorkshopHome }
+    else { Remove-Item Env:WORKSHOP_HOME -ErrorAction SilentlyContinue }
     $repo = Join-Path $Root "sample-api"
     Invoke-EvalGit $repo @("init", "-q", "-b", "main") | Out-Null
     Invoke-EvalGit $repo @("config", "user.email", "evals@example.invalid") | Out-Null

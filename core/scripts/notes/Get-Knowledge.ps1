@@ -14,10 +14,12 @@
 .EXAMPLE
   Get-Knowledge.ps1 -Product "Wiki Edge"
   Get-Knowledge.ps1 -Handbook
+  Get-Knowledge.ps1 -Product "Wiki Edge" -Flows    (only the product note's Acceptance flows, one per line)
 #>
 [CmdletBinding(DefaultParameterSetName = "One")]
 param(
     [Parameter(ParameterSetName = "One", Mandatory = $true, Position = 0)] [string]$Product,
+    [Parameter(ParameterSetName = "One")] [switch]$Flows,
     [Parameter(ParameterSetName = "Handbook", Mandatory = $true)] [switch]$Handbook,
     [int]$MaxLines = 400
 )
@@ -64,6 +66,17 @@ $slug = if ($p) { [string]$p.slug } else { $wantSlug }
 $title = if ($p) { [string]$p.name } else { $Product.Trim() }
 $noteRel = "products/$slug.md"
 $noteFile = Join-Path $where.ProductsDir "$slug.md"
+if ($Flows) {
+    $body = Get-NoteBody $noteFile
+    $list = @(Get-AcceptanceFlows $body)
+    Write-Output "# Acceptance flows: $title ($($where.Folder)/$noteRel)"
+    if (-not $list.Count) { Write-Output "None yet. Add them in Workshop (Builds, Ship check) or the note's ## Acceptance flows section."; exit 0 }
+    foreach ($f in $list) {
+        $pg = if ($f.Pages.Count) { " Pages: " + ($f.Pages -join ', ') } else { "" }
+        Write-Output "$($f.Id): $($f.Name). $($f.Steps)$pg".TrimEnd()
+    }
+    exit 0
+}
 $sources = @()
 $out = [System.Collections.Generic.List[string]]::new()
 

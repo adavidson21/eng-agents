@@ -4,6 +4,17 @@ Core has one version (`core/VERSION`). `update.ps1` reads this file to show what
 
 Format: one `## Core <version> (<date>)` heading per release, newest first, with one `- ` line per change. Bump the version in the same pull request.
 
+## Core 4.28.0 (2026-12-06)
+
+Validation without clicking through it: the flows you check by hand become tests, CI runs them, and teammates' PRs get the same proof.
+- **Acceptance flows.** A product note has a `## Acceptance flows` section, one `FLOW-<n>: <name>. Given ..., when ..., then .... Pages: ...` line each. You write them (Workshop's Ship check, Notes, or `/product-notes add <product> flow: ...`); agents never invent or reword one. `Get-Knowledge.ps1 -Flows` prints them. Core `AGENTS.md`: a change is not done while a flow it touches has no passing `[FLOW-<n>]` test.
+- **`/cover`** builds its tests from the flows first (word for word, titled `[AC-n] [FLOW-n]`, skipping flows that already have a test), and from the main pages only when there are none. In an Azure DevOps repo whose suite no pipeline runs, the item also adds `azure-pipelines-e2e.yml`.
+- **`/pr-review <PR> run`** runs the repo's regression suite and UI checks on the PR's commit in a throwaway worktree (`Invoke-PrChecks.ps1`; your checkout is never touched), runs the base too when something fails so old failures are not blamed on the PR, and reports each Acceptance flow the diff touches as Passing, Failing, Flaky, No test or Not run. `review.md` has a new Checks section; `Checks: FAIL` means Request changes.
+- **`Test-Suite.ps1`** reports every `[FLOW-<n>]` the suite tests (pass, flaky or fail) under `flows`, and runs the guide's new Install row first in a fresh worktree.
+- **CI template** `templates/azure-pipelines-e2e.yml`: Playwright on every PR (through main's Build validation policy), results in the PR's Tests tab, report, screenshots and traces as artifacts.
+- Repo guide Regression tests table: new `Install` and `CI` rows. `/onboard-repo` fills them and says when no pipeline runs the suite. `/review` checks touched flows too.
+- Evals: a case can lay down extra git repos (`extraRepos`) and a made-up Workshop (`workshop`, so Get-Knowledge never reads your real one). New case `cover-flows`.
+
 ## Core 4.27.0 (2026-12-05)
 
 `/standup` and `/one-on-one` use Workshop's MCP tools (Workshop 1.27.0) when opencode has them.

@@ -146,6 +146,12 @@ try {
     Check "knowledge: the product's words, then any product's (a word whose product is gone counts as any)" ($o -match "- Page = ``Article`` \(src/Article\.cs\)" -and $o -match "- Plan year = ``CoverageYear``" -and $o -match "- Route = ``GatewayRoute``") $o
     Check "knowledge: the note without its frontmatter, and the handbook" ($o -match "10k rows" -and $o -notmatch "(?m)^tandem-changed:" -and $o -match "Two approvals before merge") $o
     Check "knowledge: ends with its sources" ($o -match "Sources: settings/products\.json, settings/people\.json, settings/glossary\.json, notes/products/wiki-edge\.md, notes/team/handbook\.md") $o
+    $r = Run $know @("-Product", "Wiki Edge", "-Flows")
+    Check "flows: none yet" ($r.Code -eq 0 -and $r.Out -match "None yet") $r.Out
+    $r = Run $set @("-Product", "wiki-edge", "-Section", "Acceptance flows", "-Line", "FLOW-1: Publish a page. Given a draft page, when the editor publishes it, then readers see it. Pages: /pages, /pages/:id", "-Source", "the engineer")
+    $r = Run $set @("-Product", "wiki-edge", "-Section", "Acceptance flows", "-Line", "FLOW-2: Search. Given published pages, when a reader searches a word, then matching pages are listed.", "-Source", "the engineer")
+    $r = Run $know @("-Product", "Wiki Edge", "-Flows")
+    Check "flows: one per line, dated source and pages read" ($r.Code -eq 0 -and $r.Out -match "(?m)^FLOW-1: Publish a page\. Given a draft page, when the editor publishes it, then readers see it\. Pages: /pages, /pages/:id$" -and $r.Out -match "(?m)^FLOW-2: Search\. Given published pages.*listed\.$") $r.Out
     $r = Run $know @("-Product", "Old")
     Check "knowledge: an archived product is not found, the note is still read" ($r.Code -eq 0 -and $r.Out -match "Not a product in Workshop Settings") $r.Out
     $r = Run $know @("-Product", "Wiki Edge", "-MaxLines", "40")

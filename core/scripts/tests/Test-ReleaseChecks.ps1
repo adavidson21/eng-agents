@@ -69,7 +69,7 @@ try {
 
     Push-Location $root
     try { $r = & $script -Folder ".work/validate-claims-2" -Repos "claims-api" -NoFetch } finally { Pop-Location }
-    Check "no branch: the default branch" ((Last $r) -eq "Release: PASS 1 repo at the default branch") (Last $r)
+    Check "no branch: the default branch" ((Last $r) -eq "Release: PASS 1 repo at the default branch") (@($r) -join ' | ')
 
     Push-Location $root
     try { $r = & $script -Folder ".work/validate-claims-3" -Repos "claims-api,nope" -Ref "release/9-9" -NoFetch } finally { Pop-Location }

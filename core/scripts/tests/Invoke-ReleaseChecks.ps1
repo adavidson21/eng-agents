@@ -69,10 +69,11 @@ foreach ($name in $list) {
     if (-not $NoFetch) { [void](Invoke-RcGit @("-C", $repo, "fetch", "--quiet", "origin")) }
 
     $base = $null
-    $head = Invoke-RcGit @("-C", $repo, "rev-parse", "--abbrev-ref", "origin/HEAD")
-    foreach ($b in @($(if ($head.Code -eq 0) { $head.Out }), "origin/main", "origin/master", "main", "master")) {
-        if ($b -and -not $base) { $base = Get-Commit $repo $b }
-    }
+    $names = New-Object System.Collections.ArrayList
+    $head = Invoke-RcGit @("-C", $repo, "symbolic-ref", "--quiet", "--short", "refs/remotes/origin/HEAD")
+    if ($head.Code -eq 0 -and $head.Out -match '^[A-Za-z0-9._/-]+$') { [void]$names.Add($head.Out) }
+    foreach ($n in @("origin/main", "origin/master", "main", "master")) { [void]$names.Add($n) }
+    foreach ($b in $names) { if (-not $base) { $base = Get-Commit $repo $b } }
     $src = $null
     if ($Ref) { foreach ($c in @("origin/$Ref", $Ref)) { if (-not $src) { $src = Get-Commit $repo $c } } }
     else { $src = $base }

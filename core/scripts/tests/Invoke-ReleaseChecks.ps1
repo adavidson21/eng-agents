@@ -87,6 +87,11 @@ foreach ($name in $list) {
     $lines = @(& $prChecks -PrFolder $sub -Workspace $ws -TimeoutSeconds $TimeoutSeconds)
     $checks = @($lines | Where-Object { "$_" -match '^Checks:' } | Select-Object -Last 1)
     $checks = if ($checks.Count) { "$($checks[0])" -replace "the PR's commit", "the release commit" } else { "Checks: SKIPPED no result line" }
+    # A skip says why: the Tests line (and the UI line when there is no Tests reason).
+    if ($checks -match '^Checks: SKIPPED nothing could run') {
+        $why = @($lines | Where-Object { "$_" -match '^(Tests|UI): SKIPPED' } | ForEach-Object { "$_" })
+        if ($why.Count) { $checks = "Checks: SKIPPED " + (($why | ForEach-Object { $_ -replace '^(Tests|UI): SKIPPED\s*', '$1: ' }) -join '; ') }
+    }
     [void]$rows.Add([pscustomobject]@{ repo = $name; ref = $at; commit = $src; checks = $checks })
 
     $file = Join-Path $sub "tests/results-after.json"

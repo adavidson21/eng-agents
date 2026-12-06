@@ -151,7 +151,7 @@ try {
     $r = Run $set @("-Product", "wiki-edge", "-Section", "Acceptance flows", "-Line", "FLOW-1: Publish a page. Given a draft page, when the editor publishes it, then readers see it. Pages: /pages, /pages/:id", "-Source", "the engineer")
     $r = Run $set @("-Product", "wiki-edge", "-Section", "Acceptance flows", "-Line", "FLOW-2: Search. Given published pages, when a reader searches a word, then matching pages are listed.", "-Source", "the engineer")
     $r = Run $know @("-Product", "Wiki Edge", "-Flows")
-    Check "flows: one per line, dated source and pages read" ($r.Code -eq 0 -and $r.Out -match "(?m)^FLOW-1: Publish a page\. Given a draft page, when the editor publishes it, then readers see it\. Pages: /pages, /pages/:id$" -and $r.Out -match "(?m)^FLOW-2: Search\. Given published pages.*listed\.$") $r.Out
+    Check "flows: one per line, dated source and pages read" ($r.Code -eq 0 -and $r.Out -match "(?m)^FLOW-1: Publish a page\. Given a draft page, when the editor publishes it, then readers see it\. Pages: /pages, /pages/:id\r?$" -and $r.Out -match "(?m)^FLOW-2: Search\. Given published pages.*listed\.\r?$") $r.Out
     $r = Run $know @("-Product", "Old")
     Check "knowledge: an archived product is not found, the note is still read" ($r.Code -eq 0 -and $r.Out -match "Not a product in Workshop Settings") $r.Out
     $r = Run $know @("-Product", "Wiki Edge", "-MaxLines", "40")

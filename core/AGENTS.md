@@ -90,4 +90,4 @@ Each repo guide has a `Stack:` line (for example `Stack: dotnet, angular`). Befo
 
 A task is **not done** until its verify command passes and the output is recorded in `progress.md`.
 
-**Acceptance flows.** When the product note has `## Acceptance flows` (`Get-Knowledge.ps1 -Product "<product>" -Flows`), a change is not done while a flow it touches (its pages, or the behavior its steps name) has no passing `[FLOW-<n>]` test in a repo with a Regression tests table. Add or update that test as part of the change; never change what a flow says.
+**Acceptance flows** (`Get-Knowledge.ps1 -Product "<product>" -Flows`): a change is not done while a flow it touches has no passing `[FLOW-<n>]` test. Never change what a flow says.

@@ -34,9 +34,11 @@ param(
     [string]$Out = "",
     [switch]$Check,
     [string]$ConfigPath = (Join-Path $(if ($env:USERPROFILE) { $env:USERPROFILE } else { $HOME }) ".config/eng-agents/config.json"),
-    [string]$Template = (Join-Path $PSScriptRoot "../../templates/azure-pipelines-e2e.yml")
+    [string]$Template = ""
 )
 $ErrorActionPreference = "Stop"
+# Windows PowerShell 5.1 has no $PSScriptRoot in param defaults, so the default is set here.
+if (-not $Template) { $Template = Join-Path $PSScriptRoot "../../templates/azure-pipelines-e2e.yml" }
 . (Join-Path $PSScriptRoot "AdoConnection.ps1")
 
 if (-not (Test-Path $Repo -PathType Container)) { throw "Repo folder not found: $Repo" }

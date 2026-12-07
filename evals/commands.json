@@ -77,7 +77,7 @@
       "agent": "investigator",
       "tokens": 5093,
       "readTokens": 1437,
-      "hash": "ac4707a12640",
+      "hash": "ff69597e683a",
       "files": [
         "core/AGENTS.md",
         "core/agents/investigator.md",

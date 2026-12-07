@@ -4,6 +4,13 @@ Core has one version (`core/VERSION`). `update.ps1` reads this file to show what
 
 Format: one `## Core <version> (<date>)` heading per release, newest first, with one `- ` line per change. Bump the version in the same pull request.
 
+## Core 4.30.0 (2026-12-07)
+
+`/cover` adds the end-to-end pipeline on Azure DevOps Server (on-prem) too, not only on dev.azure.com.
+- New `scripts/ado/New-E2ePipeline.ps1 -Repo <folder>`: tells Services (dev.azure.com, visualstudio.com), Server (a `/_git/` URL or one matching a `config.json` connection) and other hosts apart from the git remote, and writes a filled-in `azure-pipelines-e2e.yml`. `-Check` only reports. `/cover` uses it for the check and its items run it to write the file.
+- Self-hosted agent pool: new optional `agentPool` in `config.json` (top level or per connection). Server repos use it, else `Default`; Services repos use it when set, else Microsoft-hosted `ubuntu-latest`. With a self-hosted pool the browser install drops `--with-deps` (it needs root on Linux agents).
+- The template runs on Windows agents as well as Linux: Playwright's `--output` writes screenshots and traces straight into the artifact folder, so the bash copy step is gone.
+
 ## Core 4.29.0 (2026-12-06)
 
 Release checks: one guided run per release, with the ship decision left to you.

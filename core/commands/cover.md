@@ -49,12 +49,13 @@ The description:
 - Always: "Add end-to-end tests for what these pages do today, with every API mocked. No change to product code."
 - With flows: "Each criterion is an Acceptance flow: title its test with the criterion's AC id and the flow id, like `[AC-1] [FLOW-3]`."
 - For a repo with no Playwright: "First set up Playwright (`tandem_tests_ensure_env` when available): a config whose webServer starts the app with mocked APIs, and one smoke test."
-- **CI.** When the guide's Regression tests CI row is `none` or missing and `git -C <repo> remote get-url origin` is an Azure DevOps URL (`dev.azure.com` or `visualstudio.com`): "Also add `azure-pipelines-e2e.yml` at the repo root from `{{ENG_HOME}}/templates/azure-pipelines-e2e.yml`, with installCommand, testCommand and testFolder from the repo guide's Regression tests table." Then set the guide's CI row to `azure-pipelines-e2e.yml` (a guide table edit, listed in your reply). For another host, add nothing and say in Step 5: "No CI template for <host> yet: run the suite in its pipeline by hand."
+- **CI.** When the guide's Regression tests CI row is `none` or missing, run exactly `{{PS}} -NoProfile -ExecutionPolicy Bypass -File "{{ENG_HOME}}/scripts/ado/New-E2ePipeline.ps1" -Repo "<repo>" -Check`. When it prints `Pipeline: yes` (Azure DevOps Services or Server): "Also add the pipeline: in the repo, run `{{PS}} -NoProfile -ExecutionPolicy Bypass -File '{{ENG_HOME}}/scripts/ado/New-E2ePipeline.ps1' -Repo . -Install '<Install>' -Command '<Command>' -Folder '<Folder>'` (the repo guide's Regression tests table) and commit the `azure-pipelines-e2e.yml` it writes, unchanged." Then set the guide's CI row to `azure-pipelines-e2e.yml` (a guide table edit, listed in your reply), and keep its Host and Pool lines for Step 5. With `Pipeline: no`, add nothing and say in Step 5: "No CI template for <host> yet: run the suite in its pipeline by hand."
 
 Its last output line is the new folder.
 
 ## Step 5: Hand off
 
 - Say in one line per item: its id, repo and how many flows or pages. Then: "Workshop builds these hands-off as Quick changes; you publish each PR. Every build after that runs them."
-- For each item that adds the CI pipeline: "After the PR merges, register `azure-pipelines-e2e.yml` in Azure DevOps (Pipelines, New pipeline, Existing YAML file) and add it to main's Build validation policy, so it runs on every PR." This step needs a person with rights on the project; Tandem cannot do it.
+- For each item that adds the CI pipeline: "After the PR merges, register `azure-pipelines-e2e.yml` in Azure DevOps (Pipelines, New pipeline, Existing Azure Pipelines YAML file) and add it to main's Build validation policy, so it runs on every PR." This step needs a person with rights on the project; Tandem cannot do it.
+- When its Pool line says self-hosted: "It runs on the agent pool `<pool>` (`agentPool` in eng-agents `config.json`, else `Default`). Check that pool exists and its agents have Node 22 or internet access."
 - If the workspace has no Workshop, say: "Run `/start <id> quick` for each."

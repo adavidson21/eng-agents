@@ -3,6 +3,7 @@
   "auth": "pat",
   "releaseNoteField": "Custom.ReleaseNotes",
   "releaseNoteColumn": "Release Notes",
+  "agentPool": "Default",
   "default": "main",
   "connections": {
     "main": {

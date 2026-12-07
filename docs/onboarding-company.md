@@ -75,6 +75,7 @@ Add one entry under `connections` for each project collection (or server) you ge
 | `patEnv` | Environment variable holding the PAT. Default `ADO_PAT`. Set it per connection if one PAT does not work for every collection. |
 | `releaseNoteField` | Reference name of the Feature field `/backlog ado` writes release notes to, for example `Custom.ReleaseNotes` (Process settings > Feature > the field's details). Can be set per connection. Optional: without it release notes stay in `milestones.md`. |
 | `releaseNoteColumn` | Display name of that field, for example `Release Notes`. `/backlog` (CSV) uses it as the import column. Optional. |
+| `agentPool` | Self-hosted agent pool for the end-to-end pipeline `/cover` adds (`azure-pipelines-e2e.yml`), for example `Build Agents`. Can be set per connection. Optional: Azure DevOps Server repos use `Default` without it; dev.azure.com repos use Microsoft-hosted `ubuntu-latest`. |
 | `default` | Connection to use when nothing else decides. Optional. |
 | `paths` | Folder pattern to connection. `*` matches anything, including `\`. The longest matching pattern wins. Optional. |
 

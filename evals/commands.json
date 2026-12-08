@@ -62,8 +62,8 @@
       "command": "cloudflare",
       "agent": "investigator",
       "tokens": 5391,
-      "readTokens": 4104,
-      "hash": "71e423a7e1ac",
+      "readTokens": 4142,
+      "hash": "5cee98961085",
       "files": [
         "core/AGENTS.md",
         "core/agents/investigator.md",
@@ -105,8 +105,8 @@
       "command": "do-task",
       "agent": "implementer",
       "tokens": 6505,
-      "readTokens": 4104,
-      "hash": "24f9c3b8c51c",
+      "readTokens": 4142,
+      "hash": "773720774783",
       "files": [
         "core/AGENTS.md",
         "core/agents/implementer.md",
@@ -231,8 +231,8 @@
       "command": "pr-fix",
       "agent": "implementer",
       "tokens": 5376,
-      "readTokens": 4104,
-      "hash": "8de6ffd71bcc",
+      "readTokens": 4142,
+      "hash": "2a6cfe6f9db7",
       "files": [
         "core/AGENTS.md",
         "core/agents/implementer.md",
@@ -261,8 +261,8 @@
       "command": "pr",
       "agent": "writer",
       "tokens": 4538,
-      "readTokens": 4349,
-      "hash": "a1c6e7105da6",
+      "readTokens": 4387,
+      "hash": "f4c23dfcf568",
       "files": [
         "core/AGENTS.md",
         "core/agents/writer.md",
@@ -316,6 +316,20 @@
       ]
     },
     {
+      "command": "recheck",
+      "agent": "writer",
+      "tokens": 4378,
+      "readTokens": 4142,
+      "hash": "4699c5e316b6",
+      "files": [
+        "core/AGENTS.md",
+        "core/agents/writer.md",
+        "core/commands/recheck.md",
+        "core/guides/pipeline.md",
+        "core/scripts/tests/Test-Suite.ps1"
+      ]
+    },
+    {
       "command": "refine",
       "agent": "product-manager",
       "tokens": 5676,
@@ -361,8 +375,8 @@
       "command": "review",
       "agent": "reviewer",
       "tokens": 6921,
-      "readTokens": 4582,
-      "hash": "c7a300e53125",
+      "readTokens": 4620,
+      "hash": "666cab529c71",
       "files": [
         "core/AGENTS.md",
         "core/agents/reviewer.md",
@@ -379,8 +393,8 @@
       "command": "revise",
       "agent": "writer",
       "tokens": 5031,
-      "readTokens": 4400,
-      "hash": "24fd2fcd324e",
+      "readTokens": 4438,
+      "hash": "94ebe58a6946",
       "files": [
         "core/AGENTS.md",
         "core/agents/writer.md",
@@ -499,8 +513,8 @@
       "command": "start",
       "agent": "planner",
       "tokens": 7953,
-      "readTokens": 5090,
-      "hash": "db99bf779271",
+      "readTokens": 5128,
+      "hash": "897c1aef11a3",
       "files": [
         "core/AGENTS.md",
         "core/agents/planner.md",

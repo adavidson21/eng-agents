@@ -4,6 +4,12 @@ Core has one version (`core/VERSION`). `update.ps1` reads this file to show what
 
 Format: one `## Core <version> (<date>)` heading per release, newest first, with one `- ` line per change. Bump the version in the same pull request.
 
+## Core 4.31.0 (2026-12-08)
+
+Check a built item again before you publish it.
+- **`/recheck <id>`** brings the latest base into each branch ("Catch up with the base" in the pipeline guide: rebase an unpublished branch, merge into a published one, stop on a conflict), then reruns each repo's Build, All unit tests and regression suite (`Test-Suite.ps1 -Name after`). It writes `recheck.md` (`Result: PASS | FAIL | CONFLICT`, `Base moved:`, per repo results) and a `progress.md` entry. It never fixes, pushes or publishes.
+- Workshop 1.37.0 (Builds) runs it from **Check again** on a build waiting at Publish and tags builds that sat over a day or whose base moved.
+
 ## Core 4.30.0 (2026-12-07)
 
 `/cover` adds the end-to-end pipeline on Azure DevOps Server (on-prem) too, not only on dev.azure.com.

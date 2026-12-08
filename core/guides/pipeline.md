@@ -19,6 +19,7 @@ Each work item has a folder `.work/<id>-<name>/`. Find it by listing `.work/` an
 | `review.md` | Review findings (each with a category) and verdict. Earlier rounds are copied to `history/review-<date>-<n>.md` first. |
 | `retro.md` | Lessons from the item and proposed `/memory` rules, written by `/retro`. Not pipeline state. |
 | `pr.md` | PR title and description. |
+| `recheck.md` | `/recheck`: the newest check before publishing (latest base brought in, build, unit and regression tests rerun). Replaced each time. |
 | `bug.md` | Bug lane analysis. Has a `Status:` line. |
 | `quick.md` | Quick lane: one combined spec and plan for small work (tasks stay in `tasks.md`). Has a `Status:` line. |
 | `first-look.md` | A spike's fast first answer (question mode) or first read of a log (log mode), written before the deep work. Builds shows it on the card. |
